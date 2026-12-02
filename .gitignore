@@ -1,0 +1,17 @@
+/data/
+/work/
+/release/
+/build/
+/dist/
+/desktop/node_modules/
+__pycache__/
+*.py[cod]
+*.exe
+*.dll
+*.zip
+*.7z
+*.cmd
+*.bat
+/android/ba-reader-*
+/界面预览.*
+/使用说明.txt

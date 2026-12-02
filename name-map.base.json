@@ -1,0 +1,1428 @@
+{
+  "schema_version": 1,
+  "revision": "239ad4edffdd31c9b5e9",
+  "sources": [
+    "https://schaledb.com/data/cn/students.json",
+    "https://schaledb.com/data/jp/students.json",
+    "https://api.bgm.tv/v0/characters/229331"
+  ],
+  "characters": {
+    "10058": {
+      "jp_name": "ミネ",
+      "cn_name": "美祢",
+      "star_grade": 3
+    },
+    "10090": {
+      "jp_name": "ウミカ",
+      "cn_name": "海香",
+      "star_grade": 3
+    },
+    "10064": {
+      "jp_name": "カヨコ（正月）",
+      "cn_name": "佳代子（新年）",
+      "star_grade": 3
+    },
+    "10039": {
+      "jp_name": "ミユ",
+      "cn_name": "美游",
+      "star_grade": 3
+    },
+    "10055": {
+      "jp_name": "シグレ",
+      "cn_name": "时雨",
+      "star_grade": 3
+    },
+    "10110": {
+      "jp_name": "セイア",
+      "cn_name": "圣娅",
+      "star_grade": 3
+    },
+    "23008": {
+      "jp_name": "マリー",
+      "cn_name": "玛丽",
+      "star_grade": 2
+    },
+    "20051": {
+      "jp_name": "レイサ（マジカル）",
+      "cn_name": "玲纱（魔法）",
+      "star_grade": 3
+    },
+    "10056": {
+      "jp_name": "セリナ（クリスマス）",
+      "cn_name": "芹娜（圣诞）",
+      "star_grade": 3
+    },
+    "20038": {
+      "jp_name": "トモエ（チーパオ）",
+      "cn_name": "巴（旗袍）",
+      "star_grade": 3
+    },
+    "10031": {
+      "jp_name": "アル（正月）",
+      "cn_name": "爱露（新年）",
+      "star_grade": 3
+    },
+    "20023": {
+      "jp_name": "カンナ",
+      "cn_name": "康娜",
+      "star_grade": 3
+    },
+    "23002": {
+      "jp_name": "ハナエ",
+      "cn_name": "花江",
+      "star_grade": 2
+    },
+    "16007": {
+      "jp_name": "トモエ",
+      "cn_name": "巴",
+      "star_grade": 1
+    },
+    "16014": {
+      "jp_name": "イブキ",
+      "cn_name": "伊吹",
+      "star_grade": 1
+    },
+    "10017": {
+      "jp_name": "チェリノ",
+      "cn_name": "切里诺",
+      "star_grade": 3
+    },
+    "20049": {
+      "jp_name": "ミサキ（水着）",
+      "cn_name": "美咲（泳装）",
+      "star_grade": 3
+    },
+    "20021": {
+      "jp_name": "ハナエ（クリスマス）",
+      "cn_name": "花江（圣诞）",
+      "star_grade": 3
+    },
+    "20061": {
+      "jp_name": "カスミ（水着）",
+      "cn_name": "霞（泳装）",
+      "star_grade": 3
+    },
+    "23001": {
+      "jp_name": "フウカ",
+      "cn_name": "风香",
+      "star_grade": 2
+    },
+    "26011": {
+      "jp_name": "佐天涙子",
+      "cn_name": "佐天泪子",
+      "star_grade": 1
+    },
+    "10108": {
+      "jp_name": "ユウカ（パジャマ）",
+      "cn_name": "优香（睡衣）",
+      "star_grade": 3
+    },
+    "26006": {
+      "jp_name": "ノドカ",
+      "cn_name": "和香",
+      "star_grade": 1
+    },
+    "10140": {
+      "jp_name": "クルミ",
+      "cn_name": "胡桃",
+      "star_grade": 3
+    },
+    "20005": {
+      "jp_name": "ヒフミ（水着）",
+      "cn_name": "日富美（泳装）",
+      "star_grade": 3
+    },
+    "20001": {
+      "jp_name": "カリン",
+      "cn_name": "花凛",
+      "star_grade": 3
+    },
+    "10012": {
+      "jp_name": "スミレ",
+      "cn_name": "堇",
+      "star_grade": 3
+    },
+    "20010": {
+      "jp_name": "ノドカ（温泉）",
+      "cn_name": "和香（温泉）",
+      "star_grade": 3
+    },
+    "13005": {
+      "jp_name": "カヨコ",
+      "cn_name": "佳代子",
+      "star_grade": 2
+    },
+    "16010": {
+      "jp_name": "ヒビキ（応援団）",
+      "cn_name": "响（应援团）",
+      "star_grade": 1
+    },
+    "13002": {
+      "jp_name": "アカリ",
+      "cn_name": "明里",
+      "star_grade": 2
+    },
+    "20048": {
+      "jp_name": "ナギサ（水着）",
+      "cn_name": "渚（泳装）",
+      "star_grade": 3
+    },
+    "10043": {
+      "jp_name": "ワカモ（水着）",
+      "cn_name": "若藻（泳装）",
+      "star_grade": 3
+    },
+    "10028": {
+      "jp_name": "アスナ（バニーガール）",
+      "cn_name": "明日奈（邦妮）",
+      "star_grade": 3
+    },
+    "10133": {
+      "jp_name": "リオ（臨戦）",
+      "cn_name": "莉音（武装）",
+      "star_grade": 3
+    },
+    "10077": {
+      "jp_name": "イチカ",
+      "cn_name": "一花",
+      "star_grade": 3
+    },
+    "23004": {
+      "jp_name": "ウタハ",
+      "cn_name": "歌原",
+      "star_grade": 2
+    },
+    "10114": {
+      "jp_name": "ジュリ（アルバイト）",
+      "cn_name": "朱莉（打工）",
+      "star_grade": 3
+    },
+    "13008": {
+      "jp_name": "セリカ",
+      "cn_name": "芹香",
+      "star_grade": 2
+    },
+    "20063": {
+      "jp_name": "アズサ（レーシング）",
+      "cn_name": null,
+      "star_grade": 3
+    },
+    "10122": {
+      "jp_name": "ミカ（水着）",
+      "cn_name": "未花（泳装）",
+      "star_grade": 3
+    },
+    "13014": {
+      "jp_name": "レンゲ（水着）",
+      "cn_name": "莲华（泳装）",
+      "star_grade": 2
+    },
+    "10053": {
+      "jp_name": "ユウカ（体操服）",
+      "cn_name": "优香（体操服）",
+      "star_grade": 3
+    },
+    "10150": {
+      "jp_name": "コトネ",
+      "cn_name": "琴音",
+      "star_grade": 3
+    },
+    "10100": {
+      "jp_name": "シロコ＊テラー",
+      "cn_name": "白子＊恐怖",
+      "star_grade": 3
+    },
+    "10135": {
+      "jp_name": "ケイ",
+      "cn_name": "柯伊",
+      "star_grade": 3
+    },
+    "20031": {
+      "jp_name": "シグレ（温泉）",
+      "cn_name": "时雨（温泉）",
+      "star_grade": 3
+    },
+    "16017": {
+      "jp_name": "アオバ",
+      "cn_name": "青叶",
+      "star_grade": 1
+    },
+    "10026": {
+      "jp_name": "ネル（バニーガール）",
+      "cn_name": "妮露（邦妮）",
+      "star_grade": 3
+    },
+    "20007": {
+      "jp_name": "初音ミク",
+      "cn_name": "初音未来",
+      "star_grade": 3
+    },
+    "20015": {
+      "jp_name": "カエデ",
+      "cn_name": "枫",
+      "star_grade": 3
+    },
+    "10102": {
+      "jp_name": "ヒヨリ（水着）",
+      "cn_name": "日和（泳装）",
+      "star_grade": 3
+    },
+    "16011": {
+      "jp_name": "ハスミ（体操服）",
+      "cn_name": "莲见（体操服）",
+      "star_grade": 1
+    },
+    "16008": {
+      "jp_name": "フブキ",
+      "cn_name": "吹雪",
+      "star_grade": 1
+    },
+    "26014": {
+      "jp_name": "カリン（制服）",
+      "cn_name": "花凛（制服）",
+      "star_grade": 1
+    },
+    "10067": {
+      "jp_name": "トキ（バニーガール）",
+      "cn_name": "时（邦妮）",
+      "star_grade": 3
+    },
+    "10130": {
+      "jp_name": "スバル",
+      "cn_name": "昴",
+      "star_grade": 3
+    },
+    "16013": {
+      "jp_name": "コハル（水着）",
+      "cn_name": "小春（泳装）",
+      "star_grade": 1
+    },
+    "10047": {
+      "jp_name": "チセ（水着）",
+      "cn_name": "千世（泳装）",
+      "star_grade": 3
+    },
+    "10136": {
+      "jp_name": "エイミ（臨戦）",
+      "cn_name": "艾米（武装）",
+      "star_grade": 3
+    },
+    "10005": {
+      "jp_name": "ホシノ",
+      "cn_name": "星野",
+      "star_grade": 3
+    },
+    "10119": {
+      "jp_name": "ナグサ",
+      "cn_name": "名草",
+      "star_grade": 3
+    },
+    "10098": {
+      "jp_name": "ホシノ（臨戦）",
+      "cn_name": "星野（武装）",
+      "star_grade": 3
+    },
+    "26002": {
+      "jp_name": "ジュリ",
+      "cn_name": "朱莉",
+      "star_grade": 1
+    },
+    "10016": {
+      "jp_name": "ミドリ",
+      "cn_name": "绿",
+      "star_grade": 3
+    },
+    "26001": {
+      "jp_name": "コタマ",
+      "cn_name": "小玉",
+      "star_grade": 1
+    },
+    "23006": {
+      "jp_name": "シズコ",
+      "cn_name": "静子",
+      "star_grade": 2
+    },
+    "10049": {
+      "jp_name": "カズサ",
+      "cn_name": "和纱",
+      "star_grade": 3
+    },
+    "16004": {
+      "jp_name": "フィーナ",
+      "cn_name": "菲娜",
+      "star_grade": 1
+    },
+    "20030": {
+      "jp_name": "ハルナ（体操服）",
+      "cn_name": "晴奈（体操服）",
+      "star_grade": 3
+    },
+    "26015": {
+      "jp_name": "イチカ（水着）",
+      "cn_name": "一花（泳装）",
+      "star_grade": 1
+    },
+    "20062": {
+      "jp_name": "エリナ",
+      "cn_name": "艾莉娜",
+      "star_grade": 3
+    },
+    "10002": {
+      "jp_name": "ハルナ",
+      "cn_name": "晴奈",
+      "star_grade": 3
+    },
+    "10060": {
+      "jp_name": "メグ",
+      "cn_name": "惠",
+      "star_grade": 3
+    },
+    "10070": {
+      "jp_name": "ミナ",
+      "cn_name": "南",
+      "star_grade": 3
+    },
+    "20045": {
+      "jp_name": "フィーナ（ガイド）",
+      "cn_name": "菲娜（导游）",
+      "star_grade": 3
+    },
+    "10076": {
+      "jp_name": "コトリ（応援団）",
+      "cn_name": "琴里（应援团）",
+      "star_grade": 3
+    },
+    "20043": {
+      "jp_name": "イズミ（正月）",
+      "cn_name": "泉（正月）",
+      "star_grade": 3
+    },
+    "10011": {
+      "jp_name": "シュン",
+      "cn_name": "瞬",
+      "star_grade": 3
+    },
+    "10126": {
+      "jp_name": "カノエ",
+      "cn_name": "庚",
+      "star_grade": 3
+    },
+    "13010": {
+      "jp_name": "ユウカ",
+      "cn_name": "优香",
+      "star_grade": 2
+    },
+    "10143": {
+      "jp_name": "シュン（水着）",
+      "cn_name": "瞬（泳装）",
+      "star_grade": 3
+    },
+    "10004": {
+      "jp_name": "ヒナ",
+      "cn_name": "日奈",
+      "star_grade": 3
+    },
+    "16019": {
+      "jp_name": "トキ（臨戦）",
+      "cn_name": "时（武装）",
+      "star_grade": 1
+    },
+    "10146": {
+      "jp_name": "マコト（水着）",
+      "cn_name": "真琴（泳装）",
+      "star_grade": 3
+    },
+    "10145": {
+      "jp_name": "キサキ（水着）",
+      "cn_name": "妃咲（泳装）",
+      "star_grade": 3
+    },
+    "10045": {
+      "jp_name": "ホシノ（水着）",
+      "cn_name": "星野（泳装）",
+      "star_grade": 3
+    },
+    "20058": {
+      "jp_name": "エリカ",
+      "cn_name": "绘梨香",
+      "star_grade": 3
+    },
+    "10042": {
+      "jp_name": "アツコ",
+      "cn_name": "亚津子",
+      "star_grade": 3
+    },
+    "26017": {
+      "jp_name": "ラナ",
+      "cn_name": null,
+      "star_grade": 1
+    },
+    "20000": {
+      "jp_name": "ヒビキ",
+      "cn_name": "响",
+      "star_grade": 3
+    },
+    "20029": {
+      "jp_name": "ミモリ（水着）",
+      "cn_name": "三森（泳装）",
+      "star_grade": 3
+    },
+    "10083": {
+      "jp_name": "キキョウ",
+      "cn_name": "桔梗",
+      "star_grade": 3
+    },
+    "26008": {
+      "jp_name": "シズコ（水着）",
+      "cn_name": "静子（泳装）",
+      "star_grade": 1
+    },
+    "10020": {
+      "jp_name": "コハル",
+      "cn_name": "小春",
+      "star_grade": 3
+    },
+    "10115": {
+      "jp_name": "レイ",
+      "cn_name": "丽",
+      "star_grade": 3
+    },
+    "20026": {
+      "jp_name": "ミノリ",
+      "cn_name": "实梨",
+      "star_grade": 3
+    },
+    "20044": {
+      "jp_name": "スミレ（アルバイト）",
+      "cn_name": "堇（打工）",
+      "star_grade": 3
+    },
+    "20046": {
+      "jp_name": "ニヤ",
+      "cn_name": "尼娅",
+      "star_grade": 3
+    },
+    "20047": {
+      "jp_name": "キキョウ（水着）",
+      "cn_name": "桔梗（泳装）",
+      "star_grade": 3
+    },
+    "10022": {
+      "jp_name": "ヒナ（水着）",
+      "cn_name": "日奈（泳装）",
+      "star_grade": 3
+    },
+    "10132": {
+      "jp_name": "ツクヨ（ドレス）",
+      "cn_name": "月咏（礼服）",
+      "star_grade": 3
+    },
+    "20020": {
+      "jp_name": "ヒマリ",
+      "cn_name": "日鞠",
+      "star_grade": 3
+    },
+    "13000": {
+      "jp_name": "アカネ",
+      "cn_name": "茜",
+      "star_grade": 2
+    },
+    "20011": {
+      "jp_name": "セリカ（正月）",
+      "cn_name": "芹香（新年）",
+      "star_grade": 3
+    },
+    "20039": {
+      "jp_name": "キサキ",
+      "cn_name": "妃咲",
+      "star_grade": 3
+    },
+    "10009": {
+      "jp_name": "イズミ",
+      "cn_name": "泉",
+      "star_grade": 3
+    },
+    "20004": {
+      "jp_name": "マシロ（水着）",
+      "cn_name": "真白（泳装）",
+      "star_grade": 3
+    },
+    "10149": {
+      "jp_name": "ココロ",
+      "cn_name": "心",
+      "star_grade": 3
+    },
+    "10075": {
+      "jp_name": "メル",
+      "cn_name": "芽瑠",
+      "star_grade": 3
+    },
+    "20056": {
+      "jp_name": "コユキ（パジャマ）",
+      "cn_name": "小雪（睡衣）",
+      "star_grade": 3
+    },
+    "20017": {
+      "jp_name": "ヒヨリ",
+      "cn_name": "日和",
+      "star_grade": 3
+    },
+    "10154": {
+      "jp_name": "マナミ",
+      "cn_name": null,
+      "star_grade": 3
+    },
+    "10112": {
+      "jp_name": "アスナ（制服）",
+      "cn_name": "明日奈（制服）",
+      "star_grade": 3
+    },
+    "10015": {
+      "jp_name": "アリス",
+      "cn_name": "爱丽丝",
+      "star_grade": 3
+    },
+    "16003": {
+      "jp_name": "スズミ",
+      "cn_name": "铃美",
+      "star_grade": 1
+    },
+    "10033": {
+      "jp_name": "ワカモ",
+      "cn_name": "若藻",
+      "star_grade": 3
+    },
+    "23007": {
+      "jp_name": "ハナコ",
+      "cn_name": "花子",
+      "star_grade": 2
+    },
+    "20040": {
+      "jp_name": "サツキ",
+      "cn_name": "皋月",
+      "star_grade": 3
+    },
+    "10131": {
+      "jp_name": "タカネ",
+      "cn_name": "贵音",
+      "star_grade": 3
+    },
+    "10072": {
+      "jp_name": "サキ（水着）",
+      "cn_name": "咲（泳装）",
+      "star_grade": 3
+    },
+    "10103": {
+      "jp_name": "マリナ（チーパオ）",
+      "cn_name": "真里奈（旗袍）",
+      "star_grade": 3
+    },
+    "26003": {
+      "jp_name": "セリナ",
+      "cn_name": "芹娜",
+      "star_grade": 1
+    },
+    "10091": {
+      "jp_name": "カズサ（バンド）",
+      "cn_name": "和纱（乐队）",
+      "star_grade": 3
+    },
+    "10063": {
+      "jp_name": "コユキ",
+      "cn_name": "小雪",
+      "star_grade": 3
+    },
+    "10054": {
+      "jp_name": "マリー（体操服）",
+      "cn_name": "玛丽（体操服）",
+      "star_grade": 3
+    },
+    "10129": {
+      "jp_name": "スズミ（マジカル）",
+      "cn_name": "铃美（魔法）",
+      "star_grade": 3
+    },
+    "20053": {
+      "jp_name": "ミチル（ドレス）",
+      "cn_name": "满（礼服）",
+      "star_grade": 3
+    },
+    "16009": {
+      "jp_name": "ミチル",
+      "cn_name": "满",
+      "star_grade": 1
+    },
+    "20057": {
+      "jp_name": "アカネ（制服）",
+      "cn_name": "茜（制服）",
+      "star_grade": 3
+    },
+    "10057": {
+      "jp_name": "ハルナ（正月）",
+      "cn_name": "晴奈（新年）",
+      "star_grade": 3
+    },
+    "16006": {
+      "jp_name": "イズミ（水着）",
+      "cn_name": "泉（泳装）",
+      "star_grade": 1
+    },
+    "20028": {
+      "jp_name": "ヒナタ（水着）",
+      "cn_name": "日向（泳装）",
+      "star_grade": 3
+    },
+    "20037": {
+      "jp_name": "フブキ（水着）",
+      "cn_name": "吹雪（泳装）",
+      "star_grade": 3
+    },
+    "10116": {
+      "jp_name": "サオリ（ドレス）",
+      "cn_name": "纱织（礼服）",
+      "star_grade": 3
+    },
+    "26007": {
+      "jp_name": "アヤネ（水着）",
+      "cn_name": "绫音（泳装）",
+      "star_grade": 1
+    },
+    "20059": {
+      "jp_name": "ムツキ（ドレス）",
+      "cn_name": "睦月（礼服）",
+      "star_grade": 3
+    },
+    "10097": {
+      "jp_name": "モエ（水着）",
+      "cn_name": "萌绘（泳装）",
+      "star_grade": 3
+    },
+    "10134": {
+      "jp_name": "アリス（臨戦）",
+      "cn_name": "爱丽丝（武装）",
+      "star_grade": 3
+    },
+    "10066": {
+      "jp_name": "アリス（メイド）",
+      "cn_name": "爱丽丝（女仆）",
+      "star_grade": 3
+    },
+    "16016": {
+      "jp_name": "ミネ（アイドル）",
+      "cn_name": "美祢（偶像）",
+      "star_grade": 1
+    },
+    "10040": {
+      "jp_name": "ツクヨ",
+      "cn_name": "月咏",
+      "star_grade": 3
+    },
+    "20022": {
+      "jp_name": "フウカ（正月）",
+      "cn_name": "风香（新年）",
+      "star_grade": 3
+    },
+    "10025": {
+      "jp_name": "シュン（幼女）",
+      "cn_name": "瞬（小）",
+      "star_grade": 3
+    },
+    "10085": {
+      "jp_name": "ハレ（キャンプ）",
+      "cn_name": "晴（露营）",
+      "star_grade": 3
+    },
+    "10147": {
+      "jp_name": "サツキ（水着）",
+      "cn_name": "皋月（泳装）",
+      "star_grade": 3
+    },
+    "10050": {
+      "jp_name": "ココナ",
+      "cn_name": "心奈",
+      "star_grade": 3
+    },
+    "20025": {
+      "jp_name": "ハルカ（正月）",
+      "cn_name": "春香（新年）",
+      "star_grade": 3
+    },
+    "10092": {
+      "jp_name": "ヨシミ（バンド）",
+      "cn_name": "好美（乐队）",
+      "star_grade": 3
+    },
+    "20034": {
+      "jp_name": "アカリ（正月）",
+      "cn_name": "明里（新年）",
+      "star_grade": 3
+    },
+    "20041": {
+      "jp_name": "リオ",
+      "cn_name": "莉音",
+      "star_grade": 3
+    },
+    "10006": {
+      "jp_name": "イオリ",
+      "cn_name": "伊织",
+      "star_grade": 3
+    },
+    "13013": {
+      "jp_name": "モミジ",
+      "cn_name": "红叶",
+      "star_grade": 2
+    },
+    "10069": {
+      "jp_name": "ルミ",
+      "cn_name": "瑠海",
+      "star_grade": 3
+    },
+    "26000": {
+      "jp_name": "チナツ",
+      "cn_name": "千夏",
+      "star_grade": 1
+    },
+    "10094": {
+      "jp_name": "モモイ（メイド）",
+      "cn_name": "桃（女仆）",
+      "star_grade": 3
+    },
+    "26005": {
+      "jp_name": "ヨシミ",
+      "cn_name": "好美",
+      "star_grade": 1
+    },
+    "10051": {
+      "jp_name": "ウタハ（応援団）",
+      "cn_name": "歌原（应援团）",
+      "star_grade": 3
+    },
+    "10125": {
+      "jp_name": "エリ",
+      "cn_name": "绘里",
+      "star_grade": 3
+    },
+    "13004": {
+      "jp_name": "ノノミ",
+      "cn_name": "野宫",
+      "star_grade": 2
+    },
+    "10003": {
+      "jp_name": "ヒフミ",
+      "cn_name": "日富美",
+      "star_grade": 3
+    },
+    "10082": {
+      "jp_name": "レンゲ",
+      "cn_name": "莲华",
+      "star_grade": 3
+    },
+    "20024": {
+      "jp_name": "ナギサ",
+      "cn_name": "渚",
+      "star_grade": 3
+    },
+    "13009": {
+      "jp_name": "ツバキ",
+      "cn_name": "椿",
+      "star_grade": 2
+    },
+    "10151": {
+      "jp_name": "アンナ",
+      "cn_name": "安娜",
+      "star_grade": 3
+    },
+    "10013": {
+      "jp_name": "ツルギ",
+      "cn_name": "鹤城",
+      "star_grade": 3
+    },
+    "20042": {
+      "jp_name": "マキ（キャンプ）",
+      "cn_name": "真纪（露营）",
+      "star_grade": 3
+    },
+    "20027": {
+      "jp_name": "シロコ（水着）",
+      "cn_name": "白子（泳装）",
+      "star_grade": 3
+    },
+    "10087": {
+      "jp_name": "アコ（ドレス）",
+      "cn_name": "亚子（礼服）",
+      "star_grade": 3
+    },
+    "10139": {
+      "jp_name": "ニコ",
+      "cn_name": "妮可",
+      "star_grade": 3
+    },
+    "10105": {
+      "jp_name": "マリー（アイドル）",
+      "cn_name": "玛丽（偶像）",
+      "star_grade": 3
+    },
+    "10101": {
+      "jp_name": "サオリ（水着）",
+      "cn_name": "纱织（泳装）",
+      "star_grade": 3
+    },
+    "10008": {
+      "jp_name": "ネル",
+      "cn_name": "妮露",
+      "star_grade": 3
+    },
+    "10074": {
+      "jp_name": "ハナコ（水着）",
+      "cn_name": "花子（泳装）",
+      "star_grade": 3
+    },
+    "10014": {
+      "jp_name": "イズナ",
+      "cn_name": "泉奈",
+      "star_grade": 3
+    },
+    "10138": {
+      "jp_name": "レナ",
+      "cn_name": "丽奈",
+      "star_grade": 3
+    },
+    "10104": {
+      "jp_name": "レイジョ",
+      "cn_name": "丽情",
+      "star_grade": 3
+    },
+    "10037": {
+      "jp_name": "マリナ",
+      "cn_name": "真里奈",
+      "star_grade": 3
+    },
+    "20003": {
+      "jp_name": "マシロ",
+      "cn_name": "真白",
+      "star_grade": 3
+    },
+    "20050": {
+      "jp_name": "リツ",
+      "cn_name": "律",
+      "star_grade": 3
+    },
+    "10001": {
+      "jp_name": "エイミ",
+      "cn_name": "艾米",
+      "star_grade": 3
+    },
+    "16018": {
+      "jp_name": "ラブ",
+      "cn_name": "兰舞",
+      "star_grade": 1
+    },
+    "10086": {
+      "jp_name": "ヒナ（ドレス）",
+      "cn_name": "日奈（礼服）",
+      "star_grade": 3
+    },
+    "13007": {
+      "jp_name": "ジュンコ",
+      "cn_name": "纯子",
+      "star_grade": 2
+    },
+    "10099": {
+      "jp_name": "ホシノ（臨戦）",
+      "cn_name": "星野（武装）",
+      "star_grade": 3
+    },
+    "10079": {
+      "jp_name": "御坂美琴",
+      "cn_name": "御坂美琴",
+      "star_grade": 3
+    },
+    "16015": {
+      "jp_name": "アイリ（バンド）",
+      "cn_name": "爱理（乐队）",
+      "star_grade": 1
+    },
+    "20009": {
+      "jp_name": "チェリノ（温泉）",
+      "cn_name": "切里诺（温泉）",
+      "star_grade": 3
+    },
+    "10153": {
+      "jp_name": "ヒフミ（レーシング）",
+      "cn_name": null,
+      "star_grade": 3
+    },
+    "10106": {
+      "jp_name": "サクラコ（アイドル）",
+      "cn_name": "樱子（偶像）",
+      "star_grade": 3
+    },
+    "20052": {
+      "jp_name": "ヤクモ",
+      "cn_name": "八云",
+      "star_grade": 3
+    },
+    "16000": {
+      "jp_name": "ハルカ",
+      "cn_name": "春香",
+      "star_grade": 1
+    },
+    "16002": {
+      "jp_name": "コトリ",
+      "cn_name": "琴里",
+      "star_grade": 1
+    },
+    "20008": {
+      "jp_name": "アコ",
+      "cn_name": "亚子",
+      "star_grade": 3
+    },
+    "13003": {
+      "jp_name": "ハスミ",
+      "cn_name": "莲见",
+      "star_grade": 2
+    },
+    "10128": {
+      "jp_name": "フユ",
+      "cn_name": "冬",
+      "star_grade": 3
+    },
+    "10035": {
+      "jp_name": "ウイ",
+      "cn_name": "忧",
+      "star_grade": 3
+    },
+    "10059": {
+      "jp_name": "ミカ",
+      "cn_name": "未花",
+      "star_grade": 3
+    },
+    "20006": {
+      "jp_name": "サヤ（私服）",
+      "cn_name": "纱绫（便服）",
+      "star_grade": 3
+    },
+    "10027": {
+      "jp_name": "カリン（バニーガール）",
+      "cn_name": "花凛（邦妮）",
+      "star_grade": 3
+    },
+    "10036": {
+      "jp_name": "ヒナタ",
+      "cn_name": "日向",
+      "star_grade": 3
+    },
+    "10029": {
+      "jp_name": "ナツ",
+      "cn_name": "夏",
+      "star_grade": 3
+    },
+    "10024": {
+      "jp_name": "シロコ（ライディング）",
+      "cn_name": "白子（骑行）",
+      "star_grade": 3
+    },
+    "10095": {
+      "jp_name": "ミドリ（メイド）",
+      "cn_name": "绿（女仆）",
+      "star_grade": 3
+    },
+    "10081": {
+      "jp_name": "ユカリ",
+      "cn_name": "紫",
+      "star_grade": 3
+    },
+    "10021": {
+      "jp_name": "アズサ（水着）",
+      "cn_name": "梓（泳装）",
+      "star_grade": 3
+    },
+    "10048": {
+      "jp_name": "サオリ",
+      "cn_name": "纱织",
+      "star_grade": 3
+    },
+    "20014": {
+      "jp_name": "サキ",
+      "cn_name": "咲",
+      "star_grade": 3
+    },
+    "10113": {
+      "jp_name": "セナ（私服）",
+      "cn_name": "濑名（便服）",
+      "star_grade": 3
+    },
+    "16020": {
+      "jp_name": "オトギ",
+      "cn_name": "御伽",
+      "star_grade": 1
+    },
+    "10124": {
+      "jp_name": "ハスミ（水着）",
+      "cn_name": "莲见（泳装）",
+      "star_grade": 3
+    },
+    "10093": {
+      "jp_name": "キララ",
+      "cn_name": "绮罗罗",
+      "star_grade": 3
+    },
+    "20036": {
+      "jp_name": "セリカ（水着）",
+      "cn_name": "芹香（泳装）",
+      "star_grade": 3
+    },
+    "10084": {
+      "jp_name": "コタマ（キャンプ）",
+      "cn_name": "小玉（露营）",
+      "star_grade": 3
+    },
+    "23003": {
+      "jp_name": "ハレ",
+      "cn_name": "晴",
+      "star_grade": 2
+    },
+    "10065": {
+      "jp_name": "カホ",
+      "cn_name": "果穗",
+      "star_grade": 3
+    },
+    "26012": {
+      "jp_name": "キリノ（水着）",
+      "cn_name": "桐乃（泳装）",
+      "star_grade": 1
+    },
+    "26010": {
+      "jp_name": "ミユ（水着）",
+      "cn_name": "美游（泳装）",
+      "star_grade": 1
+    },
+    "10109": {
+      "jp_name": "ノア（パジャマ）",
+      "cn_name": "诺亚（睡衣）",
+      "star_grade": 3
+    },
+    "10088": {
+      "jp_name": "カヨコ（ドレス）",
+      "cn_name": "佳代子（礼服）",
+      "star_grade": 3
+    },
+    "13011": {
+      "jp_name": "モモイ",
+      "cn_name": "桃",
+      "star_grade": 2
+    },
+    "10121": {
+      "jp_name": "ユカリ（水着）",
+      "cn_name": "紫（泳装）",
+      "star_grade": 3
+    },
+    "16001": {
+      "jp_name": "アスナ",
+      "cn_name": "明日奈",
+      "star_grade": 1
+    },
+    "10073": {
+      "jp_name": "ウイ（水着）",
+      "cn_name": "忧（泳装）",
+      "star_grade": 3
+    },
+    "10137": {
+      "jp_name": "コノカ",
+      "cn_name": "木乃香",
+      "star_grade": 3
+    },
+    "20054": {
+      "jp_name": "ヒマリ（臨戦）",
+      "cn_name": "日鞠（武装）",
+      "star_grade": 3
+    },
+    "20055": {
+      "jp_name": "ユズ（臨戦）",
+      "cn_name": "柚子（武装）",
+      "star_grade": 3
+    },
+    "16005": {
+      "jp_name": "ツルギ（水着）",
+      "cn_name": "鹤城（泳装）",
+      "star_grade": 1
+    },
+    "10038": {
+      "jp_name": "ミヤコ",
+      "cn_name": "宫子",
+      "star_grade": 3
+    },
+    "10068": {
+      "jp_name": "レイサ",
+      "cn_name": "玲纱",
+      "star_grade": 3
+    },
+    "20019": {
+      "jp_name": "アカネ（バニーガール）",
+      "cn_name": "茜（邦妮）",
+      "star_grade": 3
+    },
+    "10111": {
+      "jp_name": "ネル（制服）",
+      "cn_name": "妮露（制服）",
+      "star_grade": 3
+    },
+    "10018": {
+      "jp_name": "ユズ",
+      "cn_name": "柚子",
+      "star_grade": 3
+    },
+    "10062": {
+      "jp_name": "トキ",
+      "cn_name": "时",
+      "star_grade": 3
+    },
+    "10034": {
+      "jp_name": "ミモリ",
+      "cn_name": "三森",
+      "star_grade": 3
+    },
+    "10096": {
+      "jp_name": "カンナ（水着）",
+      "cn_name": "康娜（泳装）",
+      "star_grade": 3
+    },
+    "10089": {
+      "jp_name": "アル（ドレス）",
+      "cn_name": "爱露（礼服）",
+      "star_grade": 3
+    },
+    "20060": {
+      "jp_name": "イブキ（水着）",
+      "cn_name": "伊吹（泳装）",
+      "star_grade": 3
+    },
+    "20012": {
+      "jp_name": "セナ",
+      "cn_name": "濑名",
+      "star_grade": 3
+    },
+    "10120": {
+      "jp_name": "ナツ（バンド）",
+      "cn_name": "夏（乐队）",
+      "star_grade": 3
+    },
+    "20032": {
+      "jp_name": "エイミ（水着）",
+      "cn_name": "艾米（泳装）",
+      "star_grade": 3
+    },
+    "10107": {
+      "jp_name": "チアキ",
+      "cn_name": "千明",
+      "star_grade": 3
+    },
+    "10148": {
+      "jp_name": "イロハ（水着）",
+      "cn_name": "伊吕波（泳装）",
+      "star_grade": 3
+    },
+    "10123": {
+      "jp_name": "セイア（水着）",
+      "cn_name": "圣娅（泳装）",
+      "star_grade": 3
+    },
+    "20013": {
+      "jp_name": "チヒロ",
+      "cn_name": "千寻",
+      "star_grade": 3
+    },
+    "23000": {
+      "jp_name": "アイリ",
+      "cn_name": "爱理",
+      "star_grade": 2
+    },
+    "26013": {
+      "jp_name": "アツコ（水着）",
+      "cn_name": "亚津子（泳装）",
+      "star_grade": 1
+    },
+    "10007": {
+      "jp_name": "マキ",
+      "cn_name": "真纪",
+      "star_grade": 3
+    },
+    "10118": {
+      "jp_name": "ノゾミ",
+      "cn_name": "望",
+      "star_grade": 3
+    },
+    "10117": {
+      "jp_name": "ヒカリ",
+      "cn_name": "光",
+      "star_grade": 3
+    },
+    "20035": {
+      "jp_name": "ツバキ（ガイド）",
+      "cn_name": "椿（导游）",
+      "star_grade": 3
+    },
+    "10052": {
+      "jp_name": "ノア",
+      "cn_name": "诺亚",
+      "star_grade": 3
+    },
+    "10078": {
+      "jp_name": "カスミ",
+      "cn_name": "霞",
+      "star_grade": 3
+    },
+    "13012": {
+      "jp_name": "キリノ",
+      "cn_name": "桐乃",
+      "star_grade": 2
+    },
+    "10030": {
+      "jp_name": "チナツ（温泉）",
+      "cn_name": "千夏（温泉）",
+      "star_grade": 3
+    },
+    "20064": {
+      "jp_name": "ウララ",
+      "cn_name": null,
+      "star_grade": 3,
+      "community_name": "乌拉拉",
+      "community_source": "https://api.bgm.tv/v0/characters/229331"
+    },
+    "20002": {
+      "jp_name": "サヤ",
+      "cn_name": "纱绫",
+      "star_grade": 3
+    },
+    "10032": {
+      "jp_name": "ムツキ（正月）",
+      "cn_name": "睦月（新年）",
+      "star_grade": 3
+    },
+    "10019": {
+      "jp_name": "アズサ",
+      "cn_name": "梓",
+      "star_grade": 3
+    },
+    "26009": {
+      "jp_name": "ユズ（メイド）",
+      "cn_name": "柚子（女仆）",
+      "star_grade": 1
+    },
+    "10127": {
+      "jp_name": "ミヨ",
+      "cn_name": "美代",
+      "star_grade": 3
+    },
+    "10142": {
+      "jp_name": "ナグサ（水着）",
+      "cn_name": "名草（泳装）",
+      "star_grade": 3
+    },
+    "10061": {
+      "jp_name": "サクラコ",
+      "cn_name": "樱子",
+      "star_grade": 3
+    },
+    "20018": {
+      "jp_name": "モエ",
+      "cn_name": "萌绘",
+      "star_grade": 3
+    },
+    "23005": {
+      "jp_name": "アヤネ",
+      "cn_name": "绫音",
+      "star_grade": 2
+    },
+    "26016": {
+      "jp_name": "チアキ（水着）",
+      "cn_name": "千明（泳装）",
+      "star_grade": 1
+    },
+    "10000": {
+      "jp_name": "アル",
+      "cn_name": "爱露",
+      "star_grade": 3
+    },
+    "10141": {
+      "jp_name": "ハルカ（ドレス）",
+      "cn_name": "春香（礼服）",
+      "star_grade": 3
+    },
+    "13006": {
+      "jp_name": "ムツキ",
+      "cn_name": "睦月",
+      "star_grade": 2
+    },
+    "20016": {
+      "jp_name": "イロハ",
+      "cn_name": "伊吕波",
+      "star_grade": 3
+    },
+    "10023": {
+      "jp_name": "イオリ（水着）",
+      "cn_name": "伊织（泳装）",
+      "star_grade": 3
+    },
+    "10041": {
+      "jp_name": "ミサキ",
+      "cn_name": "美咲",
+      "star_grade": 3
+    },
+    "10071": {
+      "jp_name": "ミヤコ（水着）",
+      "cn_name": "宫子（泳装）",
+      "star_grade": 3
+    },
+    "10152": {
+      "jp_name": "ツムギ",
+      "cn_name": "䌷",
+      "star_grade": 3
+    },
+    "10046": {
+      "jp_name": "イズナ（水着）",
+      "cn_name": "泉奈（泳装）",
+      "star_grade": 3
+    },
+    "10144": {
+      "jp_name": "シュン（水着）",
+      "cn_name": "雪玲（泳装）",
+      "star_grade": 3
+    },
+    "10044": {
+      "jp_name": "ノノミ（水着）",
+      "cn_name": "野宫（泳装）",
+      "star_grade": 3
+    },
+    "20033": {
+      "jp_name": "マコト",
+      "cn_name": "真琴",
+      "star_grade": 3
+    },
+    "10010": {
+      "jp_name": "シロコ",
+      "cn_name": "白子",
+      "star_grade": 3
+    },
+    "16012": {
+      "jp_name": "ジュンコ（正月）",
+      "cn_name": "纯子（新年）",
+      "star_grade": 1
+    },
+    "10080": {
+      "jp_name": "食蜂操祈",
+      "cn_name": "食蜂操祈",
+      "star_grade": 3
+    },
+    "13001": {
+      "jp_name": "チセ",
+      "cn_name": "千世",
+      "star_grade": 2
+    },
+    "26004": {
+      "jp_name": "シミコ",
+      "cn_name": "志美子",
+      "star_grade": 1
+    }
+  }
+}

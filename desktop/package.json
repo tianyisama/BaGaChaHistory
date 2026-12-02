@@ -1,0 +1,23 @@
+{
+  "name": "bluearchive-gacha-history",
+  "version": "1.4.0",
+  "description": "Blue Archive recruitment history",
+  "main": "main.js",
+  "author": "tianyisama",
+  "license": "MIT",
+  "devDependencies": {"electron": "45.5.0", "electron-builder": "26.18.0"},
+  "build": {
+    "appId": "local.bluearchive.gacha.history",
+    "productName": "蔚蓝档案募集记录",
+    "asar": true,
+    "electronDownload": {"cache": "../work/electron-cache"},
+    "directories": {"output": "../work/desktop-dist"},
+    "files": ["main.js", "window-size.js", "package.json"],
+    "extraResources": [
+      {"from": "../work/backend-dist/BlueArchiveBackend.exe", "to": "backend/BlueArchiveBackend.exe"},
+      {"from": "../ui/app.ico", "to": "app.ico"}
+    ],
+    "win": {"icon": "../ui/app.ico", "target": [{"target": "portable", "arch": ["x64"]}], "signAndEditExecutable": true},
+    "portable": {"artifactName": "BaGaChaHistory-${version}-Windows-x64.${ext}"}
+  }
+}

@@ -1,0 +1,1290 @@
+{
+  "schema_version": 1,
+  "sources": [
+    "https://github.com/arisu-archive/bluearchive-data/tree/b1617a749602dacaee7fbb6587794e74c1eb1b98",
+    "当前游戏募集记录界面：20064 / ウララ / ★3 / 卡池51091 / PICKUP"
+  ],
+  "characters": {
+    "10000": {
+      "name": "アル",
+      "star_grade": 3
+    },
+    "10001": {
+      "name": "エイミ",
+      "star_grade": 3
+    },
+    "10002": {
+      "name": "ハルナ",
+      "star_grade": 3
+    },
+    "10003": {
+      "name": "ヒフミ",
+      "star_grade": 3
+    },
+    "10004": {
+      "name": "ヒナ",
+      "star_grade": 3
+    },
+    "10005": {
+      "name": "ホシノ",
+      "star_grade": 3
+    },
+    "10006": {
+      "name": "イオリ",
+      "star_grade": 3
+    },
+    "10007": {
+      "name": "マキ",
+      "star_grade": 3
+    },
+    "10008": {
+      "name": "ネル",
+      "star_grade": 3
+    },
+    "10009": {
+      "name": "イズミ",
+      "star_grade": 3
+    },
+    "10010": {
+      "name": "シロコ",
+      "star_grade": 3
+    },
+    "10011": {
+      "name": "シュン",
+      "star_grade": 3
+    },
+    "10012": {
+      "name": "スミレ",
+      "star_grade": 3
+    },
+    "10013": {
+      "name": "ツルギ",
+      "star_grade": 3
+    },
+    "10014": {
+      "name": "イズナ",
+      "star_grade": 3
+    },
+    "10015": {
+      "name": "アリス",
+      "star_grade": 3
+    },
+    "10016": {
+      "name": "ミドリ",
+      "star_grade": 3
+    },
+    "10017": {
+      "name": "チェリノ",
+      "star_grade": 3
+    },
+    "10018": {
+      "name": "ユズ",
+      "star_grade": 3
+    },
+    "10019": {
+      "name": "アズサ",
+      "star_grade": 3
+    },
+    "10020": {
+      "name": "コハル",
+      "star_grade": 3
+    },
+    "10021": {
+      "name": "アズサ（水着）",
+      "star_grade": 3
+    },
+    "10022": {
+      "name": "ヒナ（水着）",
+      "star_grade": 3
+    },
+    "10023": {
+      "name": "イオリ（水着）",
+      "star_grade": 3
+    },
+    "10024": {
+      "name": "シロコ（ライディング）",
+      "star_grade": 3
+    },
+    "10025": {
+      "name": "シュン（幼女）",
+      "star_grade": 3
+    },
+    "10026": {
+      "name": "ネル（バニーガール）",
+      "star_grade": 3
+    },
+    "10027": {
+      "name": "カリン（バニーガール）",
+      "star_grade": 3
+    },
+    "10028": {
+      "name": "アスナ（バニーガール）",
+      "star_grade": 3
+    },
+    "10029": {
+      "name": "ナツ",
+      "star_grade": 3
+    },
+    "10030": {
+      "name": "チナツ（温泉）",
+      "star_grade": 3
+    },
+    "10031": {
+      "name": "アル（正月）",
+      "star_grade": 3
+    },
+    "10032": {
+      "name": "ムツキ（正月）",
+      "star_grade": 3
+    },
+    "10033": {
+      "name": "ワカモ",
+      "star_grade": 3
+    },
+    "10034": {
+      "name": "ミモリ",
+      "star_grade": 3
+    },
+    "10035": {
+      "name": "ウイ",
+      "star_grade": 3
+    },
+    "10036": {
+      "name": "ヒナタ",
+      "star_grade": 3
+    },
+    "10037": {
+      "name": "マリナ",
+      "star_grade": 3
+    },
+    "10038": {
+      "name": "ミヤコ",
+      "star_grade": 3
+    },
+    "10039": {
+      "name": "ミユ",
+      "star_grade": 3
+    },
+    "10040": {
+      "name": "ツクヨ",
+      "star_grade": 3
+    },
+    "10041": {
+      "name": "ミサキ",
+      "star_grade": 3
+    },
+    "10042": {
+      "name": "アツコ",
+      "star_grade": 3
+    },
+    "10043": {
+      "name": "ワカモ（水着）",
+      "star_grade": 3
+    },
+    "10044": {
+      "name": "ノノミ（水着）",
+      "star_grade": 3
+    },
+    "10045": {
+      "name": "ホシノ（水着）",
+      "star_grade": 3
+    },
+    "10046": {
+      "name": "イズナ（水着）",
+      "star_grade": 3
+    },
+    "10047": {
+      "name": "チセ（水着）",
+      "star_grade": 3
+    },
+    "10048": {
+      "name": "サオリ",
+      "star_grade": 3
+    },
+    "10049": {
+      "name": "カズサ",
+      "star_grade": 3
+    },
+    "10050": {
+      "name": "ココナ",
+      "star_grade": 3
+    },
+    "10051": {
+      "name": "ウタハ（応援団）",
+      "star_grade": 3
+    },
+    "10052": {
+      "name": "ノア",
+      "star_grade": 3
+    },
+    "10053": {
+      "name": "ユウカ（体操服）",
+      "star_grade": 3
+    },
+    "10054": {
+      "name": "マリー（体操服）",
+      "star_grade": 3
+    },
+    "10055": {
+      "name": "シグレ",
+      "star_grade": 3
+    },
+    "10056": {
+      "name": "セリナ（クリスマス）",
+      "star_grade": 3
+    },
+    "10057": {
+      "name": "ハルナ（正月）",
+      "star_grade": 3
+    },
+    "10058": {
+      "name": "ミネ",
+      "star_grade": 3
+    },
+    "10059": {
+      "name": "ミカ",
+      "star_grade": 3
+    },
+    "10060": {
+      "name": "メグ",
+      "star_grade": 3
+    },
+    "10061": {
+      "name": "サクラコ",
+      "star_grade": 3
+    },
+    "10062": {
+      "name": "トキ",
+      "star_grade": 3
+    },
+    "10063": {
+      "name": "コユキ",
+      "star_grade": 3
+    },
+    "10064": {
+      "name": "カヨコ（正月）",
+      "star_grade": 3
+    },
+    "10065": {
+      "name": "カホ",
+      "star_grade": 3
+    },
+    "10066": {
+      "name": "アリス（メイド）",
+      "star_grade": 3
+    },
+    "10067": {
+      "name": "トキ（バニーガール）",
+      "star_grade": 3
+    },
+    "10068": {
+      "name": "レイサ",
+      "star_grade": 3
+    },
+    "10069": {
+      "name": "ルミ",
+      "star_grade": 3
+    },
+    "10070": {
+      "name": "ミナ",
+      "star_grade": 3
+    },
+    "10071": {
+      "name": "ミヤコ（水着）",
+      "star_grade": 3
+    },
+    "10072": {
+      "name": "サキ（水着）",
+      "star_grade": 3
+    },
+    "10073": {
+      "name": "ウイ（水着）",
+      "star_grade": 3
+    },
+    "10074": {
+      "name": "ハナコ（水着）",
+      "star_grade": 3
+    },
+    "10075": {
+      "name": "メル",
+      "star_grade": 3
+    },
+    "10076": {
+      "name": "コトリ（応援団）",
+      "star_grade": 3
+    },
+    "10077": {
+      "name": "イチカ",
+      "star_grade": 3
+    },
+    "10078": {
+      "name": "カスミ",
+      "star_grade": 3
+    },
+    "10079": {
+      "name": "御坂美琴",
+      "star_grade": 3
+    },
+    "10080": {
+      "name": "食蜂操祈",
+      "star_grade": 3
+    },
+    "10081": {
+      "name": "ユカリ",
+      "star_grade": 3
+    },
+    "10082": {
+      "name": "レンゲ",
+      "star_grade": 3
+    },
+    "10083": {
+      "name": "キキョウ",
+      "star_grade": 3
+    },
+    "10084": {
+      "name": "コタマ（キャンプ）",
+      "star_grade": 3
+    },
+    "10085": {
+      "name": "ハレ（キャンプ）",
+      "star_grade": 3
+    },
+    "10086": {
+      "name": "ヒナ（ドレス）",
+      "star_grade": 3
+    },
+    "10087": {
+      "name": "アコ（ドレス）",
+      "star_grade": 3
+    },
+    "10088": {
+      "name": "カヨコ（ドレス）",
+      "star_grade": 3
+    },
+    "10089": {
+      "name": "アル（ドレス）",
+      "star_grade": 3
+    },
+    "10090": {
+      "name": "ウミカ",
+      "star_grade": 3
+    },
+    "10091": {
+      "name": "カズサ（バンド）",
+      "star_grade": 3
+    },
+    "10092": {
+      "name": "ヨシミ（バンド）",
+      "star_grade": 3
+    },
+    "10093": {
+      "name": "キララ",
+      "star_grade": 3
+    },
+    "10094": {
+      "name": "モモイ（メイド）",
+      "star_grade": 3
+    },
+    "10095": {
+      "name": "ミドリ（メイド）",
+      "star_grade": 3
+    },
+    "10096": {
+      "name": "カンナ（水着）",
+      "star_grade": 3
+    },
+    "10097": {
+      "name": "モエ（水着）",
+      "star_grade": 3
+    },
+    "10098": {
+      "name": "ホシノ（臨戦）",
+      "star_grade": 3
+    },
+    "10099": {
+      "name": "ホシノ（臨戦）",
+      "star_grade": 3
+    },
+    "10100": {
+      "name": "シロコ＊テラー",
+      "star_grade": 3
+    },
+    "10101": {
+      "name": "サオリ（水着）",
+      "star_grade": 3
+    },
+    "10102": {
+      "name": "ヒヨリ（水着）",
+      "star_grade": 3
+    },
+    "10103": {
+      "name": "マリナ（チーパオ）",
+      "star_grade": 3
+    },
+    "10104": {
+      "name": "レイジョ",
+      "star_grade": 3
+    },
+    "10105": {
+      "name": "マリー（アイドル）",
+      "star_grade": 3
+    },
+    "10106": {
+      "name": "サクラコ（アイドル）",
+      "star_grade": 3
+    },
+    "10107": {
+      "name": "チアキ",
+      "star_grade": 3
+    },
+    "10108": {
+      "name": "ユウカ（パジャマ）",
+      "star_grade": 3
+    },
+    "10109": {
+      "name": "ノア（パジャマ）",
+      "star_grade": 3
+    },
+    "10110": {
+      "name": "セイア",
+      "star_grade": 3
+    },
+    "10111": {
+      "name": "ネル（制服）",
+      "star_grade": 3
+    },
+    "10112": {
+      "name": "アスナ（制服）",
+      "star_grade": 3
+    },
+    "10113": {
+      "name": "セナ（私服）",
+      "star_grade": 3
+    },
+    "10114": {
+      "name": "ジュリ（アルバイト）",
+      "star_grade": 3
+    },
+    "10115": {
+      "name": "レイ",
+      "star_grade": 3
+    },
+    "10116": {
+      "name": "サオリ（ドレス）",
+      "star_grade": 3
+    },
+    "10117": {
+      "name": "ヒカリ",
+      "star_grade": 3
+    },
+    "10118": {
+      "name": "ノゾミ",
+      "star_grade": 3
+    },
+    "10119": {
+      "name": "ナグサ",
+      "star_grade": 3
+    },
+    "10120": {
+      "name": "ナツ（バンド）",
+      "star_grade": 3
+    },
+    "10121": {
+      "name": "ユカリ（水着）",
+      "star_grade": 3
+    },
+    "10122": {
+      "name": "ミカ（水着）",
+      "star_grade": 3
+    },
+    "10123": {
+      "name": "セイア（水着）",
+      "star_grade": 3
+    },
+    "10124": {
+      "name": "ハスミ（水着）",
+      "star_grade": 3
+    },
+    "10125": {
+      "name": "エリ",
+      "star_grade": 3
+    },
+    "10126": {
+      "name": "カノエ",
+      "star_grade": 3
+    },
+    "10127": {
+      "name": "ミヨ",
+      "star_grade": 3
+    },
+    "10128": {
+      "name": "フユ",
+      "star_grade": 3
+    },
+    "10129": {
+      "name": "スズミ（マジカル）",
+      "star_grade": 3
+    },
+    "10130": {
+      "name": "スバル",
+      "star_grade": 3
+    },
+    "10131": {
+      "name": "タカネ",
+      "star_grade": 3
+    },
+    "10132": {
+      "name": "ツクヨ（ドレス）",
+      "star_grade": 3
+    },
+    "10133": {
+      "name": "リオ（臨戦）",
+      "star_grade": 3
+    },
+    "10134": {
+      "name": "アリス（臨戦）",
+      "star_grade": 3
+    },
+    "10135": {
+      "name": "ケイ",
+      "star_grade": 3
+    },
+    "10136": {
+      "name": "エイミ（臨戦）",
+      "star_grade": 3
+    },
+    "10137": {
+      "name": "コノカ",
+      "star_grade": 3
+    },
+    "10138": {
+      "name": "レナ",
+      "star_grade": 3
+    },
+    "10139": {
+      "name": "ニコ",
+      "star_grade": 3
+    },
+    "10140": {
+      "name": "クルミ",
+      "star_grade": 3
+    },
+    "10141": {
+      "name": "ハルカ（ドレス）",
+      "star_grade": 3
+    },
+    "10142": {
+      "name": "ナグサ（水着）",
+      "star_grade": 3
+    },
+    "10143": {
+      "name": "シュン（水着）",
+      "star_grade": 3
+    },
+    "10144": {
+      "name": "シュン（水着）",
+      "star_grade": 3
+    },
+    "10145": {
+      "name": "キサキ（水着）",
+      "star_grade": 3
+    },
+    "10146": {
+      "name": "マコト（水着）",
+      "star_grade": 3
+    },
+    "10147": {
+      "name": "サツキ（水着）",
+      "star_grade": 3
+    },
+    "10148": {
+      "name": "イロハ（水着）",
+      "star_grade": 3
+    },
+    "10149": {
+      "name": "ココロ",
+      "star_grade": 3
+    },
+    "10150": {
+      "name": "コトネ",
+      "star_grade": 3
+    },
+    "10151": {
+      "name": "アンナ",
+      "star_grade": 3
+    },
+    "10152": {
+      "name": "ツムギ",
+      "star_grade": 3
+    },
+    "10153": {
+      "name": "ヒフミ（レーシング）",
+      "star_grade": 3
+    },
+    "13000": {
+      "name": "アカネ",
+      "star_grade": 2
+    },
+    "13001": {
+      "name": "チセ",
+      "star_grade": 2
+    },
+    "13002": {
+      "name": "アカリ",
+      "star_grade": 2
+    },
+    "13003": {
+      "name": "ハスミ",
+      "star_grade": 2
+    },
+    "13004": {
+      "name": "ノノミ",
+      "star_grade": 2
+    },
+    "13005": {
+      "name": "カヨコ",
+      "star_grade": 2
+    },
+    "13006": {
+      "name": "ムツキ",
+      "star_grade": 2
+    },
+    "13007": {
+      "name": "ジュンコ",
+      "star_grade": 2
+    },
+    "13008": {
+      "name": "セリカ",
+      "star_grade": 2
+    },
+    "13009": {
+      "name": "ツバキ",
+      "star_grade": 2
+    },
+    "13010": {
+      "name": "ユウカ",
+      "star_grade": 2
+    },
+    "13011": {
+      "name": "モモイ",
+      "star_grade": 2
+    },
+    "13012": {
+      "name": "キリノ",
+      "star_grade": 2
+    },
+    "13013": {
+      "name": "モミジ",
+      "star_grade": 2
+    },
+    "13014": {
+      "name": "レンゲ（水着）",
+      "star_grade": 2
+    },
+    "16000": {
+      "name": "ハルカ",
+      "star_grade": 1
+    },
+    "16001": {
+      "name": "アスナ",
+      "star_grade": 1
+    },
+    "16002": {
+      "name": "コトリ",
+      "star_grade": 1
+    },
+    "16003": {
+      "name": "スズミ",
+      "star_grade": 1
+    },
+    "16004": {
+      "name": "フィーナ",
+      "star_grade": 1
+    },
+    "16005": {
+      "name": "ツルギ（水着）",
+      "star_grade": 1
+    },
+    "16006": {
+      "name": "イズミ（水着）",
+      "star_grade": 1
+    },
+    "16007": {
+      "name": "トモエ",
+      "star_grade": 1
+    },
+    "16008": {
+      "name": "フブキ",
+      "star_grade": 1
+    },
+    "16009": {
+      "name": "ミチル",
+      "star_grade": 1
+    },
+    "16010": {
+      "name": "ヒビキ（応援団）",
+      "star_grade": 1
+    },
+    "16011": {
+      "name": "ハスミ（体操服）",
+      "star_grade": 1
+    },
+    "16012": {
+      "name": "ジュンコ（正月）",
+      "star_grade": 1
+    },
+    "16013": {
+      "name": "コハル（水着）",
+      "star_grade": 1
+    },
+    "16014": {
+      "name": "イブキ",
+      "star_grade": 1
+    },
+    "16015": {
+      "name": "アイリ（バンド）",
+      "star_grade": 1
+    },
+    "16016": {
+      "name": "ミネ（アイドル）",
+      "star_grade": 1
+    },
+    "16017": {
+      "name": "アオバ",
+      "star_grade": 1
+    },
+    "16018": {
+      "name": "ラブ",
+      "star_grade": 1
+    },
+    "16019": {
+      "name": "トキ（臨戦）",
+      "star_grade": 1
+    },
+    "16020": {
+      "name": "オトギ",
+      "star_grade": 1
+    },
+    "19000": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "19001": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "19002": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "19003": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "19004": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "19005": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "19006": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "19007": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "19008": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "19009": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "19010": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "19011": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "19012": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "19013": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "19014": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "19015": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "19016": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "19017": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "19018": {
+      "name": "ヒビキ",
+      "star_grade": 1
+    },
+    "19019": {
+      "name": "カリン",
+      "star_grade": 1
+    },
+    "19020": {
+      "name": "サヤ",
+      "star_grade": 1
+    },
+    "19021": {
+      "name": "ユウカ",
+      "star_grade": 2
+    },
+    "20000": {
+      "name": "ヒビキ",
+      "star_grade": 3
+    },
+    "20001": {
+      "name": "カリン",
+      "star_grade": 3
+    },
+    "20002": {
+      "name": "サヤ",
+      "star_grade": 3
+    },
+    "20003": {
+      "name": "マシロ",
+      "star_grade": 3
+    },
+    "20004": {
+      "name": "マシロ（水着）",
+      "star_grade": 3
+    },
+    "20005": {
+      "name": "ヒフミ（水着）",
+      "star_grade": 3
+    },
+    "20006": {
+      "name": "サヤ（私服）",
+      "star_grade": 3
+    },
+    "20007": {
+      "name": "初音ミク",
+      "star_grade": 3
+    },
+    "20008": {
+      "name": "アコ",
+      "star_grade": 3
+    },
+    "20009": {
+      "name": "チェリノ（温泉）",
+      "star_grade": 3
+    },
+    "20010": {
+      "name": "ノドカ（温泉）",
+      "star_grade": 3
+    },
+    "20011": {
+      "name": "セリカ（正月）",
+      "star_grade": 3
+    },
+    "20012": {
+      "name": "セナ",
+      "star_grade": 3
+    },
+    "20013": {
+      "name": "チヒロ",
+      "star_grade": 3
+    },
+    "20014": {
+      "name": "サキ",
+      "star_grade": 3
+    },
+    "20015": {
+      "name": "カエデ",
+      "star_grade": 3
+    },
+    "20016": {
+      "name": "イロハ",
+      "star_grade": 3
+    },
+    "20017": {
+      "name": "ヒヨリ",
+      "star_grade": 3
+    },
+    "20018": {
+      "name": "モエ",
+      "star_grade": 3
+    },
+    "20019": {
+      "name": "アカネ（バニーガール）",
+      "star_grade": 3
+    },
+    "20020": {
+      "name": "ヒマリ",
+      "star_grade": 3
+    },
+    "20021": {
+      "name": "ハナエ（クリスマス）",
+      "star_grade": 3
+    },
+    "20022": {
+      "name": "フウカ（正月）",
+      "star_grade": 3
+    },
+    "20023": {
+      "name": "カンナ",
+      "star_grade": 3
+    },
+    "20024": {
+      "name": "ナギサ",
+      "star_grade": 3
+    },
+    "20025": {
+      "name": "ハルカ（正月）",
+      "star_grade": 3
+    },
+    "20026": {
+      "name": "ミノリ",
+      "star_grade": 3
+    },
+    "20027": {
+      "name": "シロコ（水着）",
+      "star_grade": 3
+    },
+    "20028": {
+      "name": "ヒナタ（水着）",
+      "star_grade": 3
+    },
+    "20029": {
+      "name": "ミモリ（水着）",
+      "star_grade": 3
+    },
+    "20030": {
+      "name": "ハルナ（体操服）",
+      "star_grade": 3
+    },
+    "20031": {
+      "name": "シグレ（温泉）",
+      "star_grade": 3
+    },
+    "20032": {
+      "name": "エイミ（水着）",
+      "star_grade": 3
+    },
+    "20033": {
+      "name": "マコト",
+      "star_grade": 3
+    },
+    "20034": {
+      "name": "アカリ（正月）",
+      "star_grade": 3
+    },
+    "20035": {
+      "name": "ツバキ（ガイド）",
+      "star_grade": 3
+    },
+    "20036": {
+      "name": "セリカ（水着）",
+      "star_grade": 3
+    },
+    "20037": {
+      "name": "フブキ（水着）",
+      "star_grade": 3
+    },
+    "20038": {
+      "name": "トモエ（チーパオ）",
+      "star_grade": 3
+    },
+    "20039": {
+      "name": "キサキ",
+      "star_grade": 3
+    },
+    "20040": {
+      "name": "サツキ",
+      "star_grade": 3
+    },
+    "20041": {
+      "name": "リオ",
+      "star_grade": 3
+    },
+    "20042": {
+      "name": "マキ（キャンプ）",
+      "star_grade": 3
+    },
+    "20043": {
+      "name": "イズミ（正月）",
+      "star_grade": 3
+    },
+    "20044": {
+      "name": "スミレ（アルバイト）",
+      "star_grade": 3
+    },
+    "20045": {
+      "name": "フィーナ（ガイド）",
+      "star_grade": 3
+    },
+    "20046": {
+      "name": "ニヤ",
+      "star_grade": 3
+    },
+    "20047": {
+      "name": "キキョウ（水着）",
+      "star_grade": 3
+    },
+    "20048": {
+      "name": "ナギサ（水着）",
+      "star_grade": 3
+    },
+    "20049": {
+      "name": "ミサキ（水着）",
+      "star_grade": 3
+    },
+    "20050": {
+      "name": "リツ",
+      "star_grade": 3
+    },
+    "20051": {
+      "name": "レイサ（マジカル）",
+      "star_grade": 3
+    },
+    "20052": {
+      "name": "ヤクモ",
+      "star_grade": 3
+    },
+    "20053": {
+      "name": "ミチル（ドレス）",
+      "star_grade": 3
+    },
+    "20054": {
+      "name": "ヒマリ（臨戦）",
+      "star_grade": 3
+    },
+    "20055": {
+      "name": "ユズ（臨戦）",
+      "star_grade": 3
+    },
+    "20056": {
+      "name": "コユキ（パジャマ）",
+      "star_grade": 3
+    },
+    "20057": {
+      "name": "アカネ（制服）",
+      "star_grade": 3
+    },
+    "20058": {
+      "name": "エリカ",
+      "star_grade": 3
+    },
+    "20059": {
+      "name": "ムツキ（ドレス）",
+      "star_grade": 3
+    },
+    "20060": {
+      "name": "イブキ（水着）",
+      "star_grade": 3
+    },
+    "20061": {
+      "name": "カスミ（水着）",
+      "star_grade": 3
+    },
+    "20062": {
+      "name": "エリナ",
+      "star_grade": 3
+    },
+    "20063": {
+      "name": "アズサ（レーシング）",
+      "star_grade": 3
+    },
+    "23000": {
+      "name": "アイリ",
+      "star_grade": 2
+    },
+    "23001": {
+      "name": "フウカ",
+      "star_grade": 2
+    },
+    "23002": {
+      "name": "ハナエ",
+      "star_grade": 2
+    },
+    "23003": {
+      "name": "ハレ",
+      "star_grade": 2
+    },
+    "23004": {
+      "name": "ウタハ",
+      "star_grade": 2
+    },
+    "23005": {
+      "name": "アヤネ",
+      "star_grade": 2
+    },
+    "23006": {
+      "name": "シズコ",
+      "star_grade": 2
+    },
+    "23007": {
+      "name": "ハナコ",
+      "star_grade": 2
+    },
+    "23008": {
+      "name": "マリー",
+      "star_grade": 2
+    },
+    "26000": {
+      "name": "チナツ",
+      "star_grade": 1
+    },
+    "26001": {
+      "name": "コタマ",
+      "star_grade": 1
+    },
+    "26002": {
+      "name": "ジュリ",
+      "star_grade": 1
+    },
+    "26003": {
+      "name": "セリナ",
+      "star_grade": 1
+    },
+    "26004": {
+      "name": "シミコ",
+      "star_grade": 1
+    },
+    "26005": {
+      "name": "ヨシミ",
+      "star_grade": 1
+    },
+    "26006": {
+      "name": "ノドカ",
+      "star_grade": 1
+    },
+    "26007": {
+      "name": "アヤネ（水着）",
+      "star_grade": 1
+    },
+    "26008": {
+      "name": "シズコ（水着）",
+      "star_grade": 1
+    },
+    "26009": {
+      "name": "ユズ（メイド）",
+      "star_grade": 1
+    },
+    "26010": {
+      "name": "ミユ（水着）",
+      "star_grade": 1
+    },
+    "26011": {
+      "name": "佐天涙子",
+      "star_grade": 1
+    },
+    "26012": {
+      "name": "キリノ（水着）",
+      "star_grade": 1
+    },
+    "26013": {
+      "name": "アツコ（水着）",
+      "star_grade": 1
+    },
+    "26014": {
+      "name": "カリン（制服）",
+      "star_grade": 1
+    },
+    "26015": {
+      "name": "イチカ（水着）",
+      "star_grade": 1
+    },
+    "26016": {
+      "name": "チアキ（水着）",
+      "star_grade": 1
+    },
+    "26017": {
+      "name": "ラナ",
+      "star_grade": 1
+    },
+    "29000": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "29001": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "29002": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "29003": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "29004": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "29005": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "29006": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "29007": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "29008": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "29009": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "29010": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "29011": {
+      "name": "LocalizeError",
+      "star_grade": 1
+    },
+    "29012": {
+      "name": "ハレ",
+      "star_grade": 2
+    },
+    "29013": {
+      "name": "LocalizeError",
+      "star_grade": 3
+    },
+    "20064": {
+      "name": "ウララ",
+      "star_grade": 3,
+      "verified_in_game": true
+    }
+  },
+  "pools": {
+    "51091": {
+      "name": "ピックアップ募集 2",
+      "pickup_character_ids": [
+        20064
+      ]
+    }
+  }
+}

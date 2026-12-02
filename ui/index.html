@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="api-token" content="__API_TOKEN__">
+  <title>Blue Archive 募集记录</title>
+  <link rel="icon" type="image/x-icon" href="/app.ico">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/echarts.min.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div id="dashboard">
+  <header>
+    <div class="toolbar">
+      <div class="actions">
+        <button id="update" class="button primary" type="button">
+          <svg class="refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M19.4 12a7.5 7.5 0 1 1-2.2-5.3L20 9"/></svg><span>更新数据</span>
+        </button>
+        <div class="menu-anchor">
+          <button id="files" class="button success" type="button" aria-expanded="false" aria-controls="file-menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9l-3 11H2L3 7Zm0 0V4h6l2 3"/></svg><span>导入/导出</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="file-menu" class="menu" role="menu" hidden>
+            <button type="button" role="menuitem" data-action="import">导入 JSON</button>
+            <button type="button" role="menuitem" data-action="json">导出 JSON</button>
+            <button type="button" role="menuitem" data-action="csv">导出 CSV</button>
+            <button type="button" role="menuitem" data-action="image">导出比例图</button>
+          </div>
+        </div>
+        <button id="help" class="help-button" type="button" aria-label="使用提示" aria-expanded="false" aria-controls="usage-hint" title="使用提示">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.8 2.8 0 0 1 5.4 1c0 1.9-2.8 2-2.8 4M12 17h.01"/></svg>
+        </button>
+      </div>
+      <div class="account-actions">
+        <select id="account" aria-label="账号 ID"></select>
+        <button id="options" class="button" type="button" aria-expanded="false" aria-controls="settings">设置</button>
+      </div>
+    </div>
+    <p id="updated" class="updated" aria-live="polite"></p>
+    <p id="usage-hint" class="usage-hint" hidden>进入游戏后点开募集记录，然后回到本工具更新数据。</p>
+  </header>
+  <main id="report" hidden>
+    <h1>限定募集</h1>
+    <div id="chart" role="img" aria-label="募集星级比例图"></div>
+    <p id="dates" class="dates"></p>
+    <div class="statistics">
+      <p id="total"></p>
+      <p id="three" class="three"></p>
+      <p id="two" class="two"></p>
+      <p id="one" class="one"></p>
+      <p id="history" class="history"></p>
+      <p id="average"></p>
+    </div>
+  </main>
+  <p id="empty" class="empty" hidden>打开游戏「募集記録」后，点击更新数据。</p>
+  </div>
+  <section id="settings" aria-labelledby="settings-title" tabindex="-1" hidden>
+    <div class="settings-heading">
+      <h1 id="settings-title">设置</h1>
+      <button id="close-settings" class="close-button" type="button" aria-label="关闭设置">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+      </button>
+    </div>
+    <div class="settings-fields">
+      <div class="setting-row"><label for="name-source">中文名来源</label>
+        <div class="setting-control"><select id="name-source"><option value="schale">仅夏莱简中</option><option value="community">夏莱＋社区补齐</option></select></div>
+      </div>
+      <div class="setting-row"><label for="input-source">数据来源</label>
+        <div class="setting-control"><select id="input-source"><option value="auto">自动识别</option><option value="pc">Windows 客户端</option><option value="adb">ADB 模拟器</option></select></div>
+      </div>
+      <div id="adb-options" class="setting-row" hidden><label for="adb-target">模拟器游戏</label>
+        <div class="setting-control"><select id="adb-target" aria-label="模拟器设备与游戏包名"></select><button id="refresh-adb" class="button" type="button">刷新</button></div>
+      </div>
+      <div class="setting-row"><span class="setting-label">数据</span>
+        <div class="setting-control"><button id="manage-data" class="button primary" type="button" aria-expanded="false" aria-controls="account-management">数据管理</button></div>
+      </div>
+      <section id="account-management" class="account-management" aria-label="账号数据管理" hidden>
+        <div id="account-list"></div>
+        <div id="delete-confirmation" class="delete-confirmation" hidden>
+          <p id="delete-question"></p><div class="inline-actions"><button id="cancel-delete" class="button" type="button">取消</button><button id="confirm-delete" class="button danger" type="button">删除</button></div>
+        </div>
+      </section>
+      <div class="setting-row"><label for="auto-update">自动更新</label>
+        <div class="setting-control"><input id="auto-update" class="switch" type="checkbox" role="switch"><button id="check-software" class="button" type="button">检查更新</button>
+          <p id="software-status" class="setting-description" role="status" aria-live="polite"></p>
+          <button id="install-software" class="button primary" type="button" hidden>下载更新</button>
+          <a id="software-release" class="text-link" target="_blank" rel="noopener noreferrer" hidden>下载新版</a>
+        </div>
+      </div>
+      <div class="setting-row"><label for="proxy-mode">代理模式</label>
+        <div class="setting-control"><select id="proxy-mode"><option value="direct">直连</option><option value="system">系统代理</option><option value="custom">自定义代理</option></select>
+          <div id="custom-proxy" class="proxy-input" hidden><input id="proxy-url" type="url" aria-label="自定义代理地址" placeholder="http://127.0.0.1:7890" autocomplete="off" spellcheck="false"><button id="save-proxy" class="button" type="button">保存</button></div>
+        </div>
+      </div>
+      <p id="settings-message" class="settings-message" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+  <dialog id="account-dialog">
+    <form method="dialog">
+      <label for="import-account">账号 ID</label>
+      <input id="import-account" inputmode="numeric" pattern="[1-9][0-9]{0,19}" required autocomplete="off">
+      <div class="dialog-actions"><button class="button" type="button" id="cancel-account">取消</button><button class="button primary" value="confirm">导入</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
