@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import secrets
 import shlex
 import shutil
 import socket
@@ -204,7 +205,7 @@ def discover(root):
     return targets
 
 
-def capture(root, target_id='', targets=None, progress=lambda _: None):
+def capture(root, target_id='', targets=None, progress=lambda _: None, session_only=False):
     targets = discover(root) if targets is None else targets
     selected = [target for target in targets if target['id'] == target_id] if target_id else targets
     if not selected:
@@ -241,8 +242,9 @@ def capture(root, target_id='', targets=None, progress=lambda _: None):
             account = str(value)
     except (ValueError, TypeError):
         pass
-    progress('正在读取模拟器完整募集列表…')
-    command = ' '.join(shlex.quote(value) for value in [remote, str(pid), target['package'], account])
+    progress('正在读取模拟器登录态…' if session_only else '正在读取模拟器完整募集列表…')
+    arguments = [remote, str(pid), target['package'], account] + (['--session'] if session_only else [])
+    command = ' '.join(shlex.quote(value) for value in arguments)
     raw = device.shell(command, timeout=100, root=True, check=False)
     try:
         result = json.loads(raw.decode('utf-8'))
@@ -250,7 +252,25 @@ def capture(root, target_id='', targets=None, progress=lambda _: None):
         raise RuntimeError('模拟器读取器未返回有效数据，请保持募集记录窗口打开后重试。')
     if not result.get('ok'):
         raise RuntimeError(result.get('message', '模拟器读取失败。'))
+    if session_only:
+        import client_session
+        from server_transport import Session
+        candidates = []
+        for item in result.get('candidates', []):
+            session = Session(*(bytes.fromhex(item[name]) for name in ('key','iv','encrypted_key','encrypted_iv')),
+                session_key={'AccountServerId':int(item['account_id']),'MxToken':item['token']},
+                publisher_id=item['account_id'],counter=secrets.randbelow(1 << 29)+1024)
+            profile = {'api_url':'https://prod-game.bluearchiveyostar.com:5000/api/',
+                       'gateway_url':'https://prod-gateway.bluearchiveyostar.com:5100/api/', 'bundle_version':item['bundle_version']}
+            candidates.append(client_session.encode(session,profile))
+        if not candidates:
+            raise RuntimeError('未读取到登录态，请进入游戏主界面后重试。')
+        return candidates
     return {'account': {'id': result['account_id'], 'id_type': 'AccountServerId'},
             'records': result['records'], 'loaded_count': result['loaded_count'],
             'source': {'kind': 'adb', 'serial': target['serial'], 'package': target['package'], 'pid': pid,
                        'abi': abi, 'metadata_version': result['metadata_version']}}
+
+
+def capture_session(root, target_id='', targets=None, progress=lambda _: None):
+    return capture(root,target_id,targets,progress,session_only=True)

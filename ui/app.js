@@ -143,8 +143,18 @@ function settingsMessage(text = '', error = false) {
 function syncSettings(value) {
   settings = value;
   $('name-source').value = value.name_source || 'schale';
+  const processMode = value.extraction_method === 'process';
+  $('extraction-method').value = processMode ? 'process' : 'credentials';
+  $('credential-options').hidden = processMode;
+  $('source-label').textContent = processMode ? '数据来源' : '初始化来源';
   $('input-source').value = value.input_source || 'auto';
   $('adb-options').hidden = value.input_source !== 'adb';
+  $('usage-hint').textContent = processMode
+    ? '进入游戏后点开募集记录，然后回到本工具更新数据。'
+    : '先进入游戏，在设置中初始化登录态，之后即可直接更新数据。登录态失效时重新初始化。';
+  $('empty').textContent = processMode
+    ? '打开游戏「募集記録」后，点击更新数据。'
+    : '点击更新数据，读取当前账号的募集记录。';
   $('auto-update').checked = value.auto_update !== false;
   $('proxy-mode').value = value.proxy_mode || 'system';
   $('proxy-url').value = value.proxy_url || '';
@@ -172,7 +182,7 @@ async function openSettings() {
   document.title = '设置 · 蔚蓝档案募集记录';
   try {
     const response = await api('/api/preferences'); syncSettings(await response.json());
-    await Promise.all([loadSoftware(), settings.input_source === 'adb' ? loadAdbTargets() : Promise.resolve()]);
+    await Promise.all([loadSoftware(), loadSession(), loadAbout(), settings.input_source === 'adb' ? loadAdbTargets() : Promise.resolve()]);
   } catch (error) {settingsMessage(error.message, true);}
 }
 
@@ -184,6 +194,36 @@ function closeSettings() {
 }
 $('options').addEventListener('click', openSettings);
 $('close-settings').addEventListener('click', closeSettings);
+
+async function loadSession() {
+  const response = await api('/api/session'); const value = await response.json();
+  $('session-account').textContent = value.ready ? value.account_id : '';
+  $('initialize-session').textContent = value.ready ? '重新初始化' : '初始化登录态';
+}
+async function loadAbout() {
+  const response = await api('/api/about'); const value = await response.json();
+  $('game-data-version').textContent = `角色数据版本：${value.game_data_revision?.slice(0,12) || '内置'}`;
+  $('mapping-data-version').textContent = `译名数据版本：${value.mapping_revision?.slice(0,12) || '内置'}`;
+  $('community-source').hidden = value.name_source !== 'community';
+}
+$('initialize-session').addEventListener('click', async () => {
+  if (busy) return;
+  await preferenceQueue; setBusy(true); $('initialize-session').disabled = true;
+  try {
+    await api('/api/session/initialize', {method:'POST',body:'{}'});
+    for (;;) {
+      await new Promise(resolve => setTimeout(resolve,750));
+      const response = await api('/api/job'); const job = await response.json();
+      if (job.state === 'error') throw new Error(job.message);
+      if (job.state === 'complete') {
+        await Promise.all([load(job.account_id), loadSession()]);
+        settingsMessage('登录态已初始化。'); break;
+      }
+      settingsMessage(job.message || '正在初始化登录态…');
+    }
+  } catch (error) {settingsMessage(error.message,true);}
+  finally {setBusy(false); $('initialize-session').disabled=false;}
+});
 
 async function loadAdbTargets() {
   $('refresh-adb').disabled = true;
@@ -201,6 +241,10 @@ $('input-source').addEventListener('change', async () => {
   await saveSettings({input_source:source});
   if (source === 'adb') await loadAdbTargets();
 });
+$('extraction-method').addEventListener('change', async () => {
+  const result = await saveSettings({extraction_method:$('extraction-method').value});
+  if (result?.extraction_method === 'process' && result.input_source === 'adb') await loadAdbTargets();
+});
 $('adb-target').addEventListener('change', () => saveSettings({adb_target:$('adb-target').value || ''}));
 $('refresh-adb').addEventListener('click', loadAdbTargets);
 $('name-source').addEventListener('change', async () => {
@@ -208,6 +252,7 @@ $('name-source').addEventListener('change', async () => {
   if (!result) return;
   try {
     await load(state?.account_id);
+    await loadAbout();
     refreshNames();
   } catch (error) {settingsMessage(error.message, true);}
 });
@@ -338,6 +383,7 @@ window.addEventListener('pagehide', () => {
   fetch('/api/close', {method:'POST', keepalive:true, headers:{'X-Gacha-Token':token, 'Content-Type':'application/json'}, body:JSON.stringify({client})}).catch(() => {});
 });
 load().catch(error => message(error.message, true));
+api('/api/preferences').then(response => response.json()).then(syncSettings).catch(error => message(error.message, true));
 async function refreshNames() {
   try {
     for (let i = 0; i < 45; i++) {
@@ -345,6 +391,7 @@ async function refreshNames() {
       const response = await api('/api/mapping'); const mapping = await response.json();
       if (mapping.state !== 'updating') {
         if (mapping.revision && mapping.revision !== state?.mapping_revision) await load(state?.account_id);
+        if (!$('settings').hidden) await loadAbout();
         return;
       }
     }

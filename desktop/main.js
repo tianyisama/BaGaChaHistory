@@ -62,8 +62,11 @@ async function start() {
   window.setMenu(null);
   window.webContents.setWindowOpenHandler(({url}) => {
     const target = new URL(url);
-    if (target.protocol === 'https:' && target.hostname === 'github.com' &&
-        (target.pathname === '/tianyisama/BaGaChaHistory' || target.pathname.startsWith('/tianyisama/BaGaChaHistory/'))) {
+    const github = target.hostname === 'github.com' && ['/tianyisama/BaGaChaHistory','/arisu-archive/bluearchive-data']
+      .some(prefix => target.pathname === prefix || target.pathname.startsWith(prefix + '/'));
+    const dataSource = target.hostname === 'schaledb.com' ||
+      (target.hostname === 'bgm.tv' && /^\/character\/\d+$/.test(target.pathname));
+    if (target.protocol === 'https:' && (github || dataSource)) {
       shell.openExternal(url);
     }
     return {action: 'deny'};

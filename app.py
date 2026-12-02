@@ -9,6 +9,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
 import json
 import os
+import re
 from pathlib import Path
 import secrets
 import subprocess
@@ -22,8 +23,10 @@ from history_store import HistoryStore
 import name_mapper
 import adb_capture
 import preferences
+import client_session
 from software_update import SoftwareUpdater
 from runtime_paths import APP_ROOT, RESOURCE_ROOT
+from version import VERSION, REPOSITORY
 
 ROOT = APP_ROOT
 
@@ -63,6 +66,15 @@ class Application:
         self.mapping_lock = threading.Lock()
         self.mapping_generation = 0
         self.software = SoftwareUpdater(self.root)
+
+    def about(self):
+        cache = name_mapper.load_cache(self.root)
+        sources = self.store.dictionary.get('sources', [])
+        revision = next((match.group(1) for item in sources if isinstance(item,str)
+                         and (match := re.search(r'bluearchive-data/tree/([0-9a-f]{40})',item))), '')
+        return {'version':VERSION, 'license':'MIT', 'repository':'https://github.com/'+REPOSITORY,
+                'game_data_revision':revision, 'mapping_revision':cache.get('revision',''),
+                'name_source':preferences.load(self.root)['name_source']}
 
     def start_mapping_update(self):
         self.mapping['state'] = 'updating'
@@ -116,6 +128,16 @@ class Application:
     def _capture(self):
         try:
             preferences = adb_capture.preferences(self.root)
+            if preferences.get('extraction_method', 'credentials') == 'credentials':
+                import server_query
+                def progress(message):
+                    with self.lock:
+                        self.job['message'] = message
+                payload = server_query.query(self.root, progress=progress)
+                result = self.store.merge(payload)
+                with self.lock:
+                    self.job = {'state': 'complete', **result, 'loaded_count': payload['loaded_count'], 'source': 'server'}
+                return
             source = preferences.get('input_source', 'auto')
             if source != 'pc':
                 targets = adb_capture.discover(self.root)
@@ -133,6 +155,52 @@ class Application:
         except Exception as error:
             with self.lock:
                 self.job = {'state': 'error', 'message': str(error)}
+
+    def initialize_session(self):
+        with self.lock:
+            if self.job['state'] == 'running':
+                return self.job
+            self.job = {'state':'running','message':'正在初始化登录态…'}
+            threading.Thread(target=self._initialize_session, daemon=True).start()
+            return self.job
+
+    def _initialize_session(self):
+        import session_capture
+        import server_query
+        from server_transport import Transport, QueryProtocol
+        def progress(message):
+            with self.lock:
+                self.job['message'] = message
+        try:
+            settings = preferences.load(self.root)
+            source = settings['input_source']
+            targets = adb_capture.discover(self.root) if source != 'pc' else []
+            if source == 'adb' or (source == 'auto' and targets):
+                candidates = adb_capture.capture_session(self.root, settings.get('adb_target',''), targets, progress)
+            else:
+                candidates = session_capture.capture(self.root, progress)
+            progress('正在验证服务器查询…')
+            last_error = None
+            for candidate in candidates:
+                session, profile = client_session.decode(candidate)
+                try:
+                    packet = Transport(self.root, profile).request(QueryProtocol.Shop_GachaHistory, {}, session)
+                    payload = server_query.history_document(session.session_key['AccountServerId'], packet)
+                except RuntimeError as error:
+                    last_error = error
+                    continue
+                client_session.save(self.root, session, profile)
+                result = self.store.merge(payload)
+                with self.lock:
+                    self.job = {'state':'complete', **result, 'loaded_count':payload['loaded_count'],
+                                'source':'server','session_ready':True}
+                return
+            if getattr(last_error,'code',None) in (33000,33001,33002,33003,33004,33005,33006,33007):
+                raise RuntimeError('客户端登录态已失效，请重新进入游戏后初始化。')
+            raise RuntimeError('登录态未通过验证，请进入游戏主界面后重新初始化。')
+        except Exception as error:
+            with self.lock:
+                self.job = {'state':'error','message':str(error)}
 
     def _capture_pc(self):
         try:
@@ -232,6 +300,10 @@ def make_handler(app):
                     self.send(200, state)
                 elif path == '/api/preferences':
                     self.send(200, preferences.load(app.root))
+                elif path == '/api/session':
+                    self.send(200, client_session.status(app.root))
+                elif path == '/api/about':
+                    self.send(200, app.about())
                 elif path == '/api/software':
                     self.send(200, app.software.status())
                 elif path == '/api/accounts':
@@ -277,6 +349,8 @@ def make_handler(app):
                     raise ValueError('请求格式不正确。')
                 if self.path == '/api/update':
                     self.send(202, app.update())
+                elif self.path == '/api/session/initialize':
+                    self.send(202, app.initialize_session())
                 elif self.path in ('/api/client', '/api/close'):
                     app.client(request.get('client'), self.path == '/api/close')
                     self.send(200, {'ok': True})

@@ -3,6 +3,7 @@
 /release/
 /build/
 /dist/
+/docs/
 /desktop/node_modules/
 __pycache__/
 *.py[cod]

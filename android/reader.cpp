@@ -89,6 +89,25 @@ struct Reader {
         size_t count = read(location, data, sizeof(data) - 1);
         return std::string(data, strnlen(data, count));
     }
+    std::string managedText(U64 location) const {
+        int32_t count = 0;
+        if (!location || read(location + 16, &count, 4) != 4 || count < 0 || count > 4096) return "";
+        std::vector<uint16_t> chars(count);
+        if (read(location + 20, chars.data(), count * 2) != static_cast<size_t>(count * 2)) return "";
+        std::string result;
+        for (auto ch : chars) { if (ch > 127) return ""; result += static_cast<char>(ch); }
+        return result;
+    }
+    std::string byteHex(U64 location) const {
+        U64 count = integer(location + 24);
+        if (!location || !count || count > 1024) return "";
+        std::vector<uint8_t> data(count);
+        if (read(location + 32, data.data(), count) != count) return "";
+        std::string result;
+        const char* hex = "0123456789abcdef";
+        for (auto ch : data) { result += hex[ch >> 4]; result += hex[ch & 15]; }
+        return result;
+    }
     template<class F> void scan(F action) const {
         constexpr size_t step = 8 * 1024 * 1024;
         std::vector<uint8_t> chunk(step + 128);
@@ -178,7 +197,7 @@ struct Metadata {
                         throw std::runtime_error("募集历史字段已变化，已停止读取。");
                 }
             }
-            if (name == "GachaHistoryDB" || name == "GachaInfoObject" || name == "AccountInfo" || name == "SessionKey")
+            if (name == "GachaHistoryDB" || name == "GachaInfoObject" || name == "AccountInfo" || name == "SessionKey" || name == "GameSessionManager")
                 types.push_back({name, text(u32(pos + 4)), strings + u32(pos)});
         }
         for (const auto& wanted : {"GachaHistoryDB", "GachaInfoObject", "AccountInfo", "SessionKey"}) {
@@ -231,7 +250,9 @@ bool history(const Reader& reader, U64 list, const std::set<U64>& classes, std::
 
 int main(int argc, char** argv) {
     try {
-        if (argc != 4) throw std::runtime_error("读取参数不完整。");
+        if (argc != 4 && argc != 5) throw std::runtime_error("读取参数不完整。");
+        bool sessionOnly = argc == 5 && std::string(argv[4]) == "--session";
+        if (argc == 5 && !sessionOnly) throw std::runtime_error("读取模式无效。");
         alarm(75);
         int pid = std::stoi(argv[1]);
         std::string package = argv[2], expectedAccount = argv[3];
@@ -247,6 +268,44 @@ int main(int argc, char** argv) {
                     classes[type.name].insert(address);
             }
         });
+        if (sessionOnly) {
+            if (reader.pointerSize != 8) throw std::runtime_error("登录态初始化需要 64 位游戏。");
+            std::set<std::pair<std::string,std::string>> sessions;
+            using Crypto = std::tuple<std::string,std::string,std::string,std::string,std::string>;
+            std::set<Crypto> cryptos;
+            reader.scan([&](U64 location,U64 value) {
+                if (classes["AccountInfo"].count(value)) {
+                    U64 id=reader.integer(location+16), session=reader.pointer(location+24);
+                    if (!id || id>=1000000000000000000ULL || !classes["SessionKey"].count(reader.pointer(session)) || reader.integer(session+16)!=id) return;
+                    auto token=reader.managedText(reader.pointer(session+24));
+                    auto account=std::to_string(id);
+                    if (token.size()>=20 && token.size()<=4096 && (expectedAccount=="0" || expectedAccount==account)) sessions.insert({account,token});
+                }
+                if (classes["GameSessionManager"].count(value)) {
+                    if (reader.managedText(reader.pointer(location+0x98))!="https://prod-game.bluearchiveyostar.com:5000/api/") return;
+                    if (reader.managedText(reader.pointer(location+0xa0))!="https://prod-gateway.bluearchiveyostar.com:5100/api/") return;
+                    U64 holder=reader.pointer(location+0x58);
+                    auto a=reader.byteHex(reader.pointer(holder+0x10)), b=reader.byteHex(reader.pointer(holder+0x18)), c=reader.byteHex(reader.pointer(holder+0x20));
+                    auto iv=reader.byteHex(reader.pointer(location+0x60)), key=reader.byteHex(reader.pointer(location+0x68)), encryptedIV=reader.byteHex(reader.pointer(location+0x70));
+                    if (a.size()!=10 || b.size()!=10 || c.size()!=12 || iv.size()!=32 || key.size()!=64 || encryptedIV.size()!=64) return;
+                    cryptos.insert({a+b+c,iv,key,encryptedIV,reader.managedText(reader.pointer(location+0x50))});
+                }
+            });
+            std::set<std::string> ids;
+            for (const auto& item:sessions) ids.insert(item.first);
+            if (ids.size()!=1 || cryptos.empty() || sessions.size()*cryptos.size()>16) throw std::runtime_error("未找到当前游戏的有效登录态，请进入主界面后重试。");
+            std::cout<<"{\"ok\":true,\"candidates\":[";
+            bool first=true;
+            for (const auto& item:sessions) for (const auto& crypto:cryptos) {
+                if (!first) std::cout<<','; first=false;
+                std::cout<<"{\"account_id\":"<<quote(item.first)<<",\"token\":"<<quote(item.second)
+                    <<",\"key\":"<<quote(std::get<0>(crypto))<<",\"iv\":"<<quote(std::get<1>(crypto))
+                    <<",\"encrypted_key\":"<<quote(std::get<2>(crypto))<<",\"encrypted_iv\":"<<quote(std::get<3>(crypto))
+                    <<",\"bundle_version\":"<<quote(std::get<4>(crypto))<<'}';
+            }
+            std::cout<<"]}"<<std::endl;
+            return 0;
+        }
         if (classes["GachaHistoryDB"].empty() || classes["GachaInfoObject"].empty())
             throw std::runtime_error("募集历史尚未加载，请在游戏中点开募集记录后更新。");
         std::set<std::vector<Record>> caches;

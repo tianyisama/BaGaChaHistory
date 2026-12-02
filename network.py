@@ -5,7 +5,7 @@ import urllib.request
 import preferences
 
 
-def opener(root):
+def opener(root, cookie_jar=None):
     settings = preferences.load(root)
     mode = settings['proxy_mode']
     if mode == 'direct':
@@ -14,7 +14,10 @@ def opener(root):
         proxies = {'http': settings['proxy_url'], 'https': settings['proxy_url']}
     else:
         proxies = urllib.request.getproxies()
-    return urllib.request.build_opener(urllib.request.ProxyHandler(proxies))
+    handlers = [urllib.request.ProxyHandler(proxies)]
+    if cookie_jar is not None:
+        handlers.append(urllib.request.HTTPCookieProcessor(cookie_jar))
+    return urllib.request.build_opener(*handlers)
 
 
 def open_url(root, request, timeout=10):

@@ -7,6 +7,9 @@ from runtime_paths import APP_ROOT
 
 if __name__ == '__main__':
     try:
+        if '--session-only' in sys.argv:
+            import session_capture
+            raise SystemExit(session_capture.main())
         if '--apply-update' in sys.argv:
             from software_update import apply_manifest
             apply_manifest(sys.argv[sys.argv.index('--apply-update') + 1])

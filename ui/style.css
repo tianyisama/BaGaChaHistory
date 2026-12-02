@@ -64,6 +64,9 @@ select{width:clamp(150px,24vw,190px);height:34px;padding:0 28px 0 12px;border:1p
 .delete-confirmation p{margin:6px 0 12px;line-height:1.6}
 .inline-actions{display:flex;gap:10px}
 .settings-message{margin:0 0 0 104px;line-height:1.6;color:#606266}
+.about{margin-top:28px;font-size:12px;line-height:1.75;overflow-wrap:anywhere}
+.about h2{margin:0 0 10px;font-size:18px;font-weight:400;color:#303133}
+.about p{margin:0}
 .text-link{color:#1c65a7;text-decoration-thickness:1px;text-underline-offset:3px}
 .text-link:focus-visible{outline:2px solid #1675cf;outline-offset:3px}
 ::selection{background:#d9ecff;color:#303133}

@@ -5,7 +5,7 @@ from pathlib import Path
 import threading
 from urllib.parse import urlsplit
 
-DEFAULTS = {'name_source': 'schale', 'input_source': 'auto', 'adb_target': '',
+DEFAULTS = {'name_source': 'schale', 'extraction_method': 'credentials', 'input_source': 'auto', 'adb_target': '',
             'auto_update': True, 'proxy_mode': 'system', 'proxy_url': ''}
 LOCK = threading.RLock()
 
@@ -27,6 +27,7 @@ def save(root, changes):
     with LOCK:
         value = {**load(root), **changes}
         for key, allowed in [('name_source', ('schale', 'community')), ('input_source', ('auto', 'pc', 'adb')),
+                             ('extraction_method', ('credentials', 'process')),
                              ('proxy_mode', ('direct', 'system', 'custom'))]:
             if value[key] not in allowed:
                 raise ValueError('请选择有效的设置。')

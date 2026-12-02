@@ -67,7 +67,13 @@
       <div class="setting-row"><label for="name-source">中文名来源</label>
         <div class="setting-control"><select id="name-source"><option value="schale">仅夏莱简中</option><option value="community">夏莱＋社区补齐</option></select></div>
       </div>
-      <div class="setting-row"><label for="input-source">数据来源</label>
+      <div class="setting-row"><label for="extraction-method">提取方法</label>
+        <div class="setting-control"><select id="extraction-method"><option value="credentials">凭据提取</option><option value="process">进程提取</option></select></div>
+      </div>
+      <div id="credential-options" class="setting-row"><span class="setting-label">登录态</span>
+        <div class="setting-control"><button id="initialize-session" class="button primary" type="button">初始化登录态</button><span id="session-account"></span></div>
+      </div>
+      <div id="process-options" class="setting-row"><label id="source-label" for="input-source">初始化来源</label>
         <div class="setting-control"><select id="input-source"><option value="auto">自动识别</option><option value="pc">Windows 客户端</option><option value="adb">ADB 模拟器</option></select></div>
       </div>
       <div id="adb-options" class="setting-row" hidden><label for="adb-target">模拟器游戏</label>
@@ -96,6 +102,15 @@
       </div>
       <p id="settings-message" class="settings-message" role="status" aria-live="polite"></p>
     </div>
+    <section class="about" aria-labelledby="about-title">
+      <h2 id="about-title">关于</h2>
+      <p>本工具是开源软件，源代码遵循 <a class="text-link" href="https://github.com/tianyisama/BaGaChaHistory/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 协议</a>。</p>
+      <p>GitHub：<a class="text-link" href="https://github.com/tianyisama/BaGaChaHistory" target="_blank" rel="noopener noreferrer">tianyisama/BaGaChaHistory</a></p>
+      <p>角色／卡池数据：<a class="text-link" href="https://github.com/arisu-archive/bluearchive-data" target="_blank" rel="noopener noreferrer">bluearchive-data</a>、日服客户端</p>
+      <p>译名数据：<a class="text-link" href="https://schaledb.com/" target="_blank" rel="noopener noreferrer">夏莱数据库</a><span id="community-source" hidden>、<a class="text-link" href="https://bgm.tv/character/229331" target="_blank" rel="noopener noreferrer">Bangumi</a></span></p>
+      <p id="game-data-version"></p>
+      <p id="mapping-data-version"></p>
+    </section>
   </section>
   <input id="import-file" type="file" accept="application/json,.json" hidden>
   <dialog id="account-dialog">

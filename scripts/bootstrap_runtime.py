@@ -1,5 +1,6 @@
 from pathlib import Path
 import io
+import importlib.metadata
 import os
 import re
 import shutil
@@ -17,6 +18,12 @@ def android_sdk():
 
 
 def bootstrap():
+    distribution = importlib.metadata.distribution('cryptography')
+    for entry in distribution.files or []:
+        if '/licenses/LICENSE' in str(entry).replace('\\','/'):
+            source = Path(distribution.locate_file(entry))
+            if source.is_file():
+                shutil.copy2(source, ROOT / 'licenses' / ('cryptography-' + source.name + '.txt'))
     sdk = android_sdk()
     adb = ROOT / 'adb'
     adb.mkdir(exist_ok=True)
