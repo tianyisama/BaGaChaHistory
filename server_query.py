@@ -46,16 +46,18 @@ def history_document(account_id, packet):
     return {'account': {'id': str(account_id)}, 'records': result, 'loaded_count': len(result), 'source': 'server'}
 
 
-def query(root=APP_ROOT, *, progress=lambda _: None):
+def query(root=APP_ROOT, *, account_id=None, progress=lambda _: None):
     root = Path(root)
-    session, endpoint = client_session.load(root)
+    session, endpoint = client_session.load(root,account_id)
     progress('正在查询服务器募集记录…')
     try:
         packet = Transport(root, endpoint).request(Protocol.Shop_GachaHistory, {}, session)
         return history_document(session.session_key['AccountServerId'], packet)
     except QueryError as error:
         if error.code in (33000,33001,33002,33003,33004,33005,33006,33007):
-            raise QueryError('登录态已失效，请在设置中重新初始化。', code=error.code) from None
+            raise QueryError('该账号登录态已失效，请在设置中手动重新登录，或从游戏初始化登录态。', code=error.code) from None
+        if error.code==404:
+            raise QueryError('该账号登录态未通过查询，请在设置中手动重新登录。',code=error.code) from None
         raise
     finally:
         client_session.save(root, session, endpoint)

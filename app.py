@@ -66,6 +66,7 @@ class Application:
         self.mapping_lock = threading.Lock()
         self.mapping_generation = 0
         self.software = SoftwareUpdater(self.root)
+        self.login_accounts = {}
 
     def about(self):
         cache = name_mapper.load_cache(self.root)
@@ -117,15 +118,16 @@ class Application:
                 server.shutdown()
                 return
 
-    def update(self):
+    def update(self,account_id=None):
+        account_id = client_session.account_id(account_id) if account_id else None
         with self.lock:
             if self.job['state'] == 'running':
                 return self.job
             self.job = {'state': 'running', 'message': '正在读取募集记录…'}
-            threading.Thread(target=self._capture, daemon=True).start()
+            threading.Thread(target=self._capture, args=(account_id,), daemon=True).start()
             return self.job
 
-    def _capture(self):
+    def _capture(self,account_id=None):
         try:
             preferences = adb_capture.preferences(self.root)
             if preferences.get('extraction_method', 'credentials') == 'credentials':
@@ -133,7 +135,8 @@ class Application:
                 def progress(message):
                     with self.lock:
                         self.job['message'] = message
-                payload = server_query.query(self.root, progress=progress)
+                target = account_id or self.store.selected()
+                payload = server_query.query(self.root, account_id=target, progress=progress)
                 result = self.store.merge(payload)
                 with self.lock:
                     self.job = {'state': 'complete', **result, 'loaded_count': payload['loaded_count'], 'source': 'server'}
@@ -146,12 +149,14 @@ class Application:
                         with self.lock:
                             self.job['message'] = message
                     payload = adb_capture.capture(self.root, preferences.get('adb_target', ''), targets, progress)
+                    if account_id and payload['account']['id']!=account_id:
+                        raise ValueError('模拟器当前账号与所选账号不同，请切换右上角账号后更新。')
                     result = self.store.merge(payload)
                     with self.lock:
                         self.job = {'state': 'complete', **result, 'loaded_count': payload['loaded_count'],
                                     'source': payload['source']}
                     return
-            self._capture_pc()
+            self._capture_pc(account_id)
         except Exception as error:
             with self.lock:
                 self.job = {'state': 'error', 'message': str(error)}
@@ -163,6 +168,42 @@ class Application:
             self.job = {'state':'running','message':'正在初始化登录态…'}
             threading.Thread(target=self._initialize_session, daemon=True).start()
             return self.job
+
+    def discover_login_accounts(self):
+        import server_credentials
+        with self.lock:
+            if self.job['state']=='running':
+                raise ValueError('请等当前操作完成后再读取本机账号。')
+        accounts = server_credentials.discover(self.root)
+        with self.lock:
+            self.login_accounts = {item.id:item for item in accounts}
+        return [item.public() for item in accounts]
+
+    def login(self,credential_id):
+        with self.lock:
+            if self.job['state']=='running':
+                return self.job
+            credentials = self.login_accounts.get(credential_id)
+            if credentials is None:
+                raise ValueError('请先读取本机账号并选择要登录的账号。')
+            self.job = {'state':'running','message':'正在登录账号 '+credentials.game_account_id+'…'}
+            threading.Thread(target=self._login,args=(credentials,),daemon=True).start()
+            return self.job
+
+    def _login(self,credentials):
+        import client_login
+        def progress(message):
+            with self.lock:
+                self.job['message'] = message
+        try:
+            payload = client_login.login(self.root,credentials,preferences.load(self.root)['game_directory'],progress)
+            result = self.store.merge(payload)
+            with self.lock:
+                self.job = {'state':'complete',**result,'loaded_count':payload['loaded_count'],
+                            'source':'server','session_ready':True}
+        except Exception as error:
+            with self.lock:
+                self.job = {'state':'error','message':str(error)}
 
     def _initialize_session(self):
         import session_capture
@@ -202,7 +243,7 @@ class Application:
             with self.lock:
                 self.job = {'state':'error','message':str(error)}
 
-    def _capture_pc(self):
+    def _capture_pc(self,expected_uid=None):
         try:
             with capture_directory(self.root) as directory:
                 shell = C.WinDLL('shell32', use_last_error=True)
@@ -237,6 +278,8 @@ class Application:
                             raise RuntimeError(status.get('message', '读取失败。'))
                         if status.get('state') == 'complete':
                             payload = json.loads((Path(directory) / 'capture.json').read_text(encoding='utf-8'))
+                            if expected_uid and payload['account']['id']!=expected_uid:
+                                raise ValueError('PC 游戏当前账号与所选账号不同，请切换右上角账号后更新。')
                             result = self.store.merge(payload)
                             with self.lock:
                                 self.job = {'state': 'complete', **result, 'loaded_count': payload['loaded_count']}
@@ -301,7 +344,9 @@ def make_handler(app):
                 elif path == '/api/preferences':
                     self.send(200, preferences.load(app.root))
                 elif path == '/api/session':
-                    self.send(200, client_session.status(app.root))
+                    self.send(200, client_session.status(app.root,uid or app.store.selected()))
+                elif path == '/api/login/accounts':
+                    self.send(200,{'accounts':app.discover_login_accounts()})
                 elif path == '/api/about':
                     self.send(200, app.about())
                 elif path == '/api/software':
@@ -348,7 +393,9 @@ def make_handler(app):
                 if not isinstance(request, dict):
                     raise ValueError('请求格式不正确。')
                 if self.path == '/api/update':
-                    self.send(202, app.update())
+                    self.send(202, app.update(request.get('account_id')))
+                elif self.path == '/api/login':
+                    self.send(202,app.login(request.get('credential_id')))
                 elif self.path == '/api/session/initialize':
                     self.send(202, app.initialize_session())
                 elif self.path in ('/api/client', '/api/close'):
@@ -371,7 +418,13 @@ def make_handler(app):
                     with app.lock:
                         if app.job['state'] == 'running':
                             raise ValueError('正在读取记录，请等读取完成后再管理数据。')
-                        self.send(200, app.store.delete(request.get('account_id')))
+                        uid = request.get('account_id')
+                        result = app.store.delete(uid)
+                        import server_credentials
+                        client_session.delete(app.root,uid)
+                        server_credentials.delete(app.root,uid)
+                        app.login_accounts = {key:item for key,item in app.login_accounts.items() if item.game_account_id!=uid}
+                        self.send(200,result)
                 elif self.path == '/api/software':
                     action = request.get('action')
                     if action == 'check':

@@ -6,7 +6,7 @@ import threading
 from urllib.parse import urlsplit
 
 DEFAULTS = {'name_source': 'schale', 'extraction_method': 'credentials', 'input_source': 'auto', 'adb_target': '',
-            'auto_update': True, 'proxy_mode': 'system', 'proxy_url': ''}
+            'auto_update': True, 'proxy_mode': 'system', 'proxy_url': '', 'game_directory':''}
 LOCK = threading.RLock()
 
 
@@ -35,6 +35,9 @@ def save(root, changes):
             raise ValueError('自动更新设置无效。')
         if not isinstance(value['adb_target'], str) or len(value['adb_target']) > 300:
             raise ValueError('模拟器设置无效。')
+        if not isinstance(value['game_directory'],str) or len(value['game_directory'])>32767:
+            raise ValueError('PC 客户端目录格式无效。')
+        value['game_directory'] = value['game_directory'].strip().strip('"')
         proxy = value['proxy_url']
         if not isinstance(proxy, str) or len(proxy) > 1024:
             raise ValueError('代理地址格式不正确。')

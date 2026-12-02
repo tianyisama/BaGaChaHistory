@@ -10,6 +10,14 @@ import secret_store
 from server_transport import Session
 
 FILE = 'data/private/client-session.bin'
+DIRECTORY = 'data/private/sessions'
+
+
+def account_id(value):
+    value = str(value)
+    if not re.fullmatch(r'[1-9][0-9]{0,19}',value):
+        raise ValueError('请选择有效的游戏账号。')
+    return value
 
 
 def decode(value):
@@ -49,19 +57,57 @@ def encode(session, profile):
 
 
 def save(root, session, profile):
-    secret_store.save(Path(root) / FILE, encode(session, profile))
+    uid = account_id(session.session_key['AccountServerId'])
+    secret_store.save(Path(root) / DIRECTORY / (uid+'.bin'), encode(session, profile))
 
 
-def load(root):
+def accounts(root):
+    result = {path.stem for path in (Path(root)/DIRECTORY).glob('*.bin') if re.fullmatch(r'[1-9][0-9]{0,19}',path.stem)}
     try:
-        return decode(secret_store.load(Path(root) / FILE))
+        session,_ = decode(secret_store.load(Path(root)/FILE))
+        result.add(account_id(session.session_key['AccountServerId']))
+    except (OSError,ValueError,KeyError,TypeError):
+        pass
+    return sorted(result,key=int)
+
+
+def load(root, uid=None):
+    try:
+        if uid is None:
+            available = accounts(root)
+            if len(available)!=1:
+                raise ValueError('请选择要更新的账号。')
+            uid = available[0]
+        uid = account_id(uid)
+        path = Path(root)/DIRECTORY/(uid+'.bin')
+        if path.is_file():
+            session,profile = decode(secret_store.load(path))
+        else:
+            session,profile = decode(secret_store.load(Path(root)/FILE))
+            if str(session.session_key['AccountServerId'])!=uid:
+                raise ValueError('账号没有保存的会话。')
+            save(root,session,profile)
+        if str(session.session_key['AccountServerId'])!=uid:
+            raise ValueError('保存的会话与所选账号不一致。')
+        return session,profile
     except (OSError, ValueError, KeyError, TypeError):
-        raise ValueError('请先进入游戏，再在设置中初始化登录态。') from None
+        raise ValueError('该账号没有可用登录态，请在设置中登录账号，或从游戏初始化登录态。') from None
 
 
-def status(root):
+def status(root,uid=None):
     try:
-        session, _ = load(root)
+        session, _ = load(root,uid)
         return {'ready': True, 'account_id': str(session.session_key['AccountServerId'])}
     except ValueError:
         return {'ready': False, 'account_id': None}
+
+
+def delete(root,uid):
+    uid = account_id(uid)
+    (Path(root)/DIRECTORY/(uid+'.bin')).unlink(missing_ok=True)
+    try:
+        session,_ = decode(secret_store.load(Path(root)/FILE))
+        if str(session.session_key['AccountServerId'])==uid:
+            (Path(root)/FILE).unlink()
+    except (OSError,ValueError,KeyError,TypeError):
+        pass

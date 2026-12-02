@@ -29,6 +29,9 @@ function setBusy(value) {
   $('update').disabled = value;
   $('files').disabled = value;
   $('account').disabled = value || !state?.accounts?.length;
+  $('login').disabled = value || !$('login-account').value;
+  $('read-login-accounts').disabled = value;
+  $('initialize-session').disabled = value;
   $('update').classList.toggle('loading', value);
   $('update').querySelector('span').textContent = value ? '更新中' : '更新数据';
 }
@@ -96,7 +99,7 @@ async function update() {
   await preferenceQueue;
   setBusy(true); closeMenu(); message('正在读取募集记录…');
   try {
-    await api('/api/update', {method: 'POST', body: '{}'});
+    await api('/api/update', {method: 'POST', body: JSON.stringify({account_id:state?.account_id})});
     for (;;) {
       await new Promise(resolve => setTimeout(resolve, 750));
       const response = await api('/api/job'); const job = await response.json();
@@ -146,15 +149,18 @@ function syncSettings(value) {
   const processMode = value.extraction_method === 'process';
   $('extraction-method').value = processMode ? 'process' : 'credentials';
   $('credential-options').hidden = processMode;
+  $('login-options').hidden = processMode;
+  $('game-directory-options').hidden = processMode;
+  $('game-directory').value = value.game_directory || '';
   $('source-label').textContent = processMode ? '数据来源' : '初始化来源';
   $('input-source').value = value.input_source || 'auto';
   $('adb-options').hidden = value.input_source !== 'adb';
   $('usage-hint').textContent = processMode
     ? '进入游戏后点开募集记录，然后回到本工具更新数据。'
-    : '先进入游戏，在设置中初始化登录态，之后即可直接更新数据。登录态失效时重新初始化。';
+    : '首次在设置中读取本机账号并登录，之后选择账号更新数据。登录态失效时手动重新登录。';
   $('empty').textContent = processMode
     ? '打开游戏「募集記録」后，点击更新数据。'
-    : '点击更新数据，读取当前账号的募集记录。';
+    : '在设置中登录账号后，点击更新数据。';
   $('auto-update').checked = value.auto_update !== false;
   $('proxy-mode').value = value.proxy_mode || 'system';
   $('proxy-url').value = value.proxy_url || '';
@@ -196,10 +202,52 @@ $('options').addEventListener('click', openSettings);
 $('close-settings').addEventListener('click', closeSettings);
 
 async function loadSession() {
-  const response = await api('/api/session'); const value = await response.json();
-  $('session-account').textContent = value.ready ? value.account_id : '';
-  $('initialize-session').textContent = value.ready ? '重新初始化' : '初始化登录态';
+  const response = await api('/api/session' + (state?.account_id ? '?account='+encodeURIComponent(state.account_id) : '')); const value = await response.json();
+  $('session-account').textContent = value.ready ? `${value.account_id} · 已保存` : '所选账号尚未登录';
 }
+async function readLoginAccounts() {
+  if (busy) return;
+  $('read-login-accounts').disabled = true;
+  settingsMessage('正在读取本机账号…');
+  try {
+    const response = await api('/api/login/accounts'); const {accounts} = await response.json();
+    const previous = $('login-account').value;
+    $('login-account').replaceChildren();
+    for (const item of accounts) $('login-account').add(new Option(`${item.account_id} · ${item.source}`,item.id));
+    if (!accounts.length) $('login-account').add(new Option('未找到登录缓存',''));
+    const selected = accounts.find(item => item.id===previous) || accounts.find(item => item.account_id===state?.account_id);
+    if (selected) $('login-account').value = selected.id;
+    $('login').disabled = !accounts.length;
+    settingsMessage(accounts.length ? '' : '请先在 PC 或模拟器的日服游戏中登录一次，再读取本机账号。',!accounts.length);
+  } catch (error) {settingsMessage(error.message,true);}
+  finally {$('read-login-accounts').disabled = busy;}
+}
+$('read-login-accounts').addEventListener('click',readLoginAccounts);
+$('login-account').addEventListener('change',() => {$('login').disabled=busy || !$('login-account').value;});
+$('save-game-directory').addEventListener('click',async () => {
+  const result = await saveSettings({game_directory:$('game-directory').value});
+  if (result) settingsMessage('客户端目录已保存。');
+});
+$('login').addEventListener('click',async () => {
+  if (busy || !$('login-account').value) return;
+  await preferenceQueue;
+  const credential = $('login-account').value;
+  setBusy(true);
+  try {
+    await api('/api/login',{method:'POST',body:JSON.stringify({credential_id:credential})});
+    for (;;) {
+      await new Promise(resolve => setTimeout(resolve,750));
+      const response = await api('/api/job'); const job = await response.json();
+      if (job.state==='error') throw new Error(job.message);
+      if (job.state==='complete') {
+        await load(job.account_id); await loadSession();
+        settingsMessage(`账号 ${job.account_id} 已登录。`); break;
+      }
+      settingsMessage(job.message || '正在登录…');
+    }
+  } catch (error) {settingsMessage(error.message,true);}
+  finally {setBusy(false);}
+});
 async function loadAbout() {
   const response = await api('/api/about'); const value = await response.json();
   $('game-data-version').textContent = `角色数据版本：${value.game_data_revision?.slice(0,12) || '内置'}`;

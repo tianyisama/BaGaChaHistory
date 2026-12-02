@@ -71,7 +71,18 @@
         <div class="setting-control"><select id="extraction-method"><option value="credentials">凭据提取</option><option value="process">进程提取</option></select></div>
       </div>
       <div id="credential-options" class="setting-row"><span class="setting-label">登录态</span>
-        <div class="setting-control"><button id="initialize-session" class="button primary" type="button">初始化登录态</button><span id="session-account"></span></div>
+        <div class="setting-control"><span id="session-account"></span></div>
+      </div>
+      <div id="login-options" class="setting-row"><label for="login-account">登录账号</label>
+        <div class="setting-control"><select id="login-account"><option value="">请先读取本机账号</option></select><button id="read-login-accounts" class="button" type="button">读取本机账号</button><button id="login" class="button primary" type="button" disabled>登录</button>
+          <p class="setting-description">重新登录可能使同账号的游戏掉线。</p>
+        </div>
+      </div>
+      <div id="game-directory-options" class="setting-row"><label for="game-directory">PC 安装目录</label>
+        <div class="setting-control"><div class="proxy-input"><input id="game-directory" type="text" placeholder="自动查找" autocomplete="off" spellcheck="false"><button id="save-game-directory" class="button" type="button">保存</button></div></div>
+      </div>
+      <div class="setting-row"><span class="setting-label">备用初始化</span>
+        <div class="setting-control"><button id="initialize-session" class="button" type="button">从游戏初始化登录态</button></div>
       </div>
       <div id="process-options" class="setting-row"><label id="source-label" for="input-source">初始化来源</label>
         <div class="setting-control"><select id="input-source"><option value="auto">自动识别</option><option value="pc">Windows 客户端</option><option value="adb">ADB 模拟器</option></select></div>

@@ -58,7 +58,7 @@ class ClientSessionTests(unittest.TestCase):
         with patch('client_session.load',return_value=(session(),PROFILE)), patch('client_session.save'), \
                 patch('server_query.Transport') as transport,patch('session_capture.capture') as capture:
             transport.return_value.request.side_effect=QueryError('expired',code=33005)
-            with self.assertRaisesRegex(QueryError,'重新初始化'):
+            with self.assertRaisesRegex(QueryError,'手动重新登录'):
                 server_query.query('.')
             capture.assert_not_called()
 

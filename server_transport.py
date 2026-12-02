@@ -13,17 +13,37 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
 
-from cryptography.hazmat.primitives import padding as symmetric_padding
+from cryptography.hazmat.primitives import hashes, serialization, padding as symmetric_padding
+from cryptography.hazmat.primitives.asymmetric import padding
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
 import network
+from runtime_paths import RESOURCE_ROOT
 
 
 class QueryProtocol(IntEnum):
+    Queuing_GetAuthTicket = 50002
+    Queuing_ProcessWaitingQueue = 50003
+    Account_CheckYostar = 1009
+    Account_Auth = 1002
+    ProofToken_RequestQuestion = 37000
+    ProofToken_Submit = 37001
     Shop_GachaHistory = 10020
 
 
 MAX_RESPONSE = 16 * 1024 * 1024
+GATEWAY_PROTOCOLS = frozenset((QueryProtocol.Queuing_GetAuthTicket, QueryProtocol.Queuing_ProcessWaitingQueue))
+REQUEST_FIELDS = {
+    QueryProtocol.Queuing_GetAuthTicket: frozenset(('ClientGeneratedKey','ClientGeneratedIV','YostarUID','YostarToken',
+        'PassCheck','MakeStandby','PassCheckVersion','PassCheckYostar','ClientVersion','OSType')),
+    QueryProtocol.Queuing_ProcessWaitingQueue: frozenset(('WaitingTicket','AuthTicket','ClientVersion','OSType')),
+    QueryProtocol.Account_CheckYostar: frozenset(('UID','EnterTicket','PassCookieResult','Cookie','ClientGeneratedKey','ClientGeneratedIV')),
+    QueryProtocol.Account_Auth: frozenset(('Version','DevId','IMEI','AccessIP','MarketId','UserType','AdvertisementId',
+        'OSType','OSVersion','DeviceUniqueId','DeviceModel','DeviceSystemMemorySize')),
+    QueryProtocol.ProofToken_RequestQuestion: frozenset(),
+    QueryProtocol.ProofToken_Submit: frozenset(('Answer',)),
+    QueryProtocol.Shop_GachaHistory: frozenset(),
+}
 
 
 
@@ -77,6 +97,8 @@ class Transport:
         self.cookie_session = None
         self.opener = network.opener(self.root, self.cookie_jar) if open_url is None else None
         self.open_url = open_url or (lambda request: self.opener.open(request, timeout=25))
+        self.public_key = None
+        self.tables = None
 
     def _cookies_for(self, request, session):
         hosts = {urlsplit(self.profile[name]).hostname for name in ('api_url', 'gateway_url')}
@@ -105,28 +127,60 @@ class Transport:
     def build_request(self, protocol, fields, session=None):
         if not isinstance(protocol, QueryProtocol):
             raise ValueError('该接口不在募集记录查询白名单中。')
-        if not isinstance(fields, dict) or fields:
+        if not isinstance(fields, dict) or set(fields) - REQUEST_FIELDS[protocol]:
             raise ValueError('查询参数包含未允许的字段。')
-        if session is None or not session.session_key.get('MxToken'):
-            raise ValueError('请先初始化登录态。')
-        if [len(value) for value in (session.key,session.iv,session.encrypted_key,session.encrypted_iv)] != [16,16,32,32]:
+        if protocol == QueryProtocol.Queuing_GetAuthTicket and any(fields.get(name,False) is not False
+                for name in ('PassCheck','PassCheckVersion','PassCheckYostar')):
+            raise ValueError('登录必须完成正常账号和版本校验。')
+        if protocol == QueryProtocol.Account_CheckYostar and fields.get('PassCookieResult',False) is not False:
+            raise ValueError('登录必须完成官方认证。')
+        if protocol == QueryProtocol.ProofToken_Submit:
+            answer = fields.get('Answer')
+            if isinstance(answer,bool) or not isinstance(answer,int) or not -(1<<63) <= answer < (1<<63):
+                raise ValueError('登录确认答案格式无效。')
+        if session is None or len(session.key) != 16 or len(session.iv) != 16:
             raise ValueError('登录态中的加密参数无效。')
-        session.counter += 1
-        packet = {'Protocol':int(protocol), 'Resendable':True, 'Hash':(int(protocol)<<32)|session.counter,
-                  'IsTest':False, 'SessionKey':session.session_key, 'AccountId':session.session_key['AccountServerId']}
+        gateway = protocol in GATEWAY_PROTOCOLS
+        logged_in = bool(session.session_key.get('MxToken'))
+        if protocol not in GATEWAY_PROTOCOLS | {QueryProtocol.Account_CheckYostar} and not logged_in:
+            raise ValueError('请先在设置中登录账号。')
+        if protocol == QueryProtocol.Shop_GachaHistory and [len(session.encrypted_key),len(session.encrypted_iv)] != [32,32]:
+            raise ValueError('登录态中的加密参数无效。')
+        if not gateway:
+            session.counter += 1
+        packet = {'Protocol':int(protocol), **fields, 'Resendable':True if gateway else logged_in,
+                  'Hash':0 if gateway else (int(protocol)<<32)|session.counter, 'IsTest':False,
+                  'SessionKey':session.session_key or None, 'AccountId':session.session_key.get('AccountServerId',0)}
         plain = json.dumps(packet,ensure_ascii=False,separators=(',',':')).encode('utf-8')
         encrypted = encrypt_aes(plain,session.key,session.iv)
         compressed = struct.pack('<I',len(encrypted))+gzip.compress(encrypted,mtime=0)
         compressed = bytes(value^0xD9 for value in compressed)
         checksum = crc32(compressed)
-        # GachaHistory is passed through unchanged by the client's protocol converter.
-        wire = struct.pack('<II',checksum,int(protocol))+bytes((32,32))+session.encrypted_key+session.encrypted_iv+compressed
+        if protocol == QueryProtocol.Shop_GachaHistory:
+            encoded_protocol = int(protocol)
+        else:
+            if self.tables is None:
+                self.tables = json.loads((RESOURCE_ROOT/'auth/protocol-table.json').read_text(encoding='utf-8'))
+            encoded_protocol = self.tables[str(int(protocol))][checksum % 99]
+        server_key, server_iv = session.encrypted_key, session.encrypted_iv
+        if len(server_key)>255 or len(server_iv)>255:
+            raise ValueError('登录态中的包装密钥格式无效。')
+        wire = struct.pack('<II',checksum,encoded_protocol)+bytes((len(server_key),len(server_iv)))+server_key+server_iv+compressed
         boundary = 'BestHTTP_HTTPMultiPartForm_'+secrets.token_hex(8).upper()
-        body = (f'--{boundary}\r\nContent-Disposition: form-data; name="mx"; filename="mx.dat"\r\nContent-Type: application/octet-stream\r\n\r\n'.encode('ascii')
-                +wire+f'\r\n--{boundary}--\r\n'.encode('ascii'))
+        body = (f'--{boundary}\r\nContent-Disposition: form-data; name="mx"; filename="mx.dat"\r\nContent-Type: application/octet-stream\r\n\r\n'.encode('ascii')+wire+b'\r\n')
+        if not server_key and not server_iv:
+            if self.public_key is None:
+                self.public_key = serialization.load_pem_public_key((RESOURCE_ROOT/'auth/public-key.pem').read_bytes())
+            combined = self.public_key.encrypt(session.key+session.iv,padding.OAEP(
+                mgf=padding.MGF1(hashes.SHA1()),algorithm=hashes.SHA1(),label=None))
+            body += f'--{boundary}\r\nContent-Disposition: form-data; name="ek"\r\n\r\n{base64.b64encode(combined).decode()}\r\n'.encode('ascii')
+        body += f'--{boundary}--\r\n'.encode('ascii')
         headers = {'User-Agent':'BestHTTP/2 v2.4.0','mx':'2','Bundle-Version':self.profile['bundle_version'],
                    'Accept-Encoding':'identity','Content-Type':f'multipart/form-data; boundary={boundary}'}
-        request = urllib.request.Request(self.profile['api_url'].rstrip('/')+'/gateway',data=body,headers=headers)
+        if gateway:
+            headers['ks'] = '4096'
+        endpoint = self.profile['gateway_url' if gateway else 'api_url']
+        request = urllib.request.Request(endpoint.rstrip('/')+'/gateway',data=body,headers=headers)
         self._cookies_for(request,session)
         return request
 

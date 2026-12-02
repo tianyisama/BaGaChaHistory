@@ -7,6 +7,10 @@ from runtime_paths import APP_ROOT
 
 if __name__ == '__main__':
     try:
+        if '--security-cookie' in sys.argv:
+            import security_worker
+            security_worker.main()
+            raise SystemExit(0)
         if '--session-only' in sys.argv:
             import session_capture
             raise SystemExit(session_capture.main())
